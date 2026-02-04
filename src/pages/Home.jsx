@@ -126,6 +126,12 @@ function Home() {
         .from(".green", {
             xPercent: -100,
         })
+        .from(".red", {
+            xPercent: -100,
+        })
+        .from(".yellow", {
+            xPercent: -100,
+        })
 
         ScrollTrigger.create({
             animation: tl,
@@ -135,7 +141,7 @@ function Home() {
             toggleActions: "restart pause resume none",
             scrub: 1,
             pin: true,
-            markers: true,
+            pinSpacing: true,
         })
     })
 
@@ -593,7 +599,370 @@ function Home() {
                             </GridItem>
                         </Grid>
                     </Box>
-                    <Box position={"absolute"} className="green" w={"full"} minH={"100vh"} bg={"green.500"}></Box>
+                    {/* fungi */}
+                    <Box 
+                        position={"absolute"} 
+                        className="green" 
+                        w={"full"} 
+                        minH={"100vh"} 
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        overflow={"hidden"}
+                    >
+                        {/* Video Background */}
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            style={{
+                                position: "absolute",
+                                top: "50%",
+                                left: "50%",
+                                transform: "translate(-50%, -50%)",
+                                minWidth: "100%",
+                                minHeight: "100%",
+                                with: "auto",
+                                height: "auto",
+                                zIndex: 0,
+                                objectFit: "cover",
+                            }}
+                        >
+                            <source src="/videos/kingdoms/mushroom-video.mp4" type="video/mp4" />
+                        </video>
+
+                        <Box
+                            position="absolute"
+                            top={0}
+                            left={0}
+                            right={0}
+                            bottom={0}
+                            bgGradient={"linear(to-r, blackAlpha.700, blackAlpha.400)"}
+                            zIndex={1}
+                        />
+                        <Grid
+                            templateColumns={"repeat(2, 1fr)"}
+                            position="relative"
+                            zIndex={2}
+                        >
+                            <GridItem
+                                colSpan={1}
+                                display={"flex"}
+                                justifyContent={"center"}
+                                alignItems={"center"}
+                                px={10}
+                            >
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform={"rotate(30deg)"}
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-1}
+                                    bg="orange.700"
+                                    left="300px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform={"rotate(30deg)"}
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-2}
+                                    bg="yellow.500"
+                                    left="150px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="300px"
+                                    display="flex"
+                                    justifyContent="center"
+                                    alignItems="center"
+                                    rounded="full"
+                                    shadow="lg"
+                                    overflow="hidden"
+                                    bg="orange.400"
+                                    p={6}
+                                >
+                                    <Image
+                                        src="/images/home/kingdoms/fungi-logo.svg"
+                                        alt="Fungi Logo"
+                                        w="full"
+                                        h="full"
+                                        objectFit={"contain"}
+                                    />
+                                </Box>
+                            </GridItem>
+                            <GridItem
+                                colSpan={1}
+                                px={10}
+                                color={"white"}
+                            >
+                                <Heading
+                                    fontSize="7xl"
+                                    textTransform="uppercase"
+                                    my="4"
+                                    textShadow="2px 2px 4px rgba(0,0,0,0.5)"
+                                >
+                                    Nấm
+                                </Heading>
+                                <Text
+                                    fontSize="xl"
+                                    textAlign="justify"
+                                    textShadow="1px 1px 2px rgba(0,0,0,0.5)"
+                                >
+                                    Vương quốc Nấm bao gồm các sinh vật như nấm men, nấm mốc và nấm sợi.
+                                    Chúng không thực hiện quá trình quang hợp mà hấp thụ chất dinh dưỡng từ môi trường xung quanh.
+                                    Nấm đóng vai trò quan trọng trong việc phân hủy vật chất hữu cơ, tái chế chất dinh dưỡng và duy trì sự cân bằng sinh thái.
+                                    Ngoài ra, nấm còn có giá trị kinh tế và y học, được sử dụng trong sản xuất thực phẩm,
+                                    dược phẩm và công nghiệp sinh học.
+                                </Text>
+                            </GridItem>
+                        </Grid>
+                    </Box>
+                    {/* monera */}
+                    <Box 
+                        position={"absolute"} 
+                        className="red" 
+                        w={"full"} 
+                        minH={"100vh"} 
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        overflow="hidden"
+                    >
+                        {/* Video Background */}
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            style={{
+                                position: "absolute",
+                                top: "50%",
+                                left: "50%",
+                                transform: "translate(-50%, -50%)",
+                                minWidth: "100%",
+                                minHeight: "100%",
+                                width: "auto",
+                                height: "auto",
+                                zIndex: 0,
+                                objectFit: "cover",
+                            }}
+                        >
+                            <source src="/videos/kingdoms/monera-video.mp4" type="video/mp4" />
+                        </video>
+
+                        <Box
+                            position="absolute"
+                            top={0}
+                            left={0}
+                            right={0}
+                            bottom={0}
+                            bgGradient={"linear(to-r, blackAlpha.700, blackAlpha.400)"}
+                            zIndex={1}
+                        />
+
+                        <Grid 
+                            templateColumns="repeat(2, 1fr)"
+                            position="relative" 
+                            zIndex={2}
+                        >
+                            <GridItem
+                                colSpan={1}
+                                display="flex"
+                                justifyContent="center"
+                                alignItems="center"
+                                px={10}
+                            >
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform="rotate(30deg)"
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-1}
+                                    bg="blue.700"
+                                    left="300px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform="rotate(30deg)"
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-2}
+                                    bg="whiteAlpha.500"
+                                    left="150px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="300px"
+                                    rounded="full"
+                                    display="flex"
+                                    justifyContent="center"
+                                    alignItems="center"
+                                    shadow="lg"
+                                    overflow="hidden"
+                                    bg="blue.400"
+                                    p={6}
+                                >
+                                    <Image
+                                        src="/images/home/kingdoms/monera-logo.svg"
+                                        alt="Monera Logo"
+                                        w="full"
+                                        h="full"
+                                        objectFit="contain"
+                                    />
+                                </Box>
+                            </GridItem>
+                            <GridItem
+                                colSpan={1}
+                                px={10}
+                                color="white"
+                            >
+                                <Heading
+                                    fontSize="7xl"
+                                    textTransform="uppercase"
+                                    my={4}
+                                    textShadow="2px 2px 4px rgba(0,0,0,0.5)"
+                                >
+                                    Nguyên sinh
+                                </Heading>
+                                <Text
+                                    fontSize="xl"
+                                    textAlign="justify"
+                                    textShadow="1px 1px 2px rgba(0,0,0,0.5)"
+                                >
+                                    Vương quốc Nguyên sinh bao gồm các sinh vật đơn bào như vi khuẩn và tảo đơn bào.
+                                    Chúng là những sinh vật đơn giản nhất về cấu trúc và chức năng, nhưng đóng vai trò quan trọng trong các hệ sinh thái.
+                                    Nguyên sinh vật tham gia vào quá trình phân hủy chất hữu cơ, chu trình dinh dưỡng và cung cấp nguồn thức ăn cho nhiều loài sinh vật khác.
+                                    Ngoài ra, chúng còn có ứng dụng trong công nghiệp và y học, như sản xuất thuốc kháng sinh và xử lý nước thải.
+                                </Text>
+                            </GridItem>
+                        </Grid>
+                    </Box>
+                    {/* protista */}
+                    <Box 
+                        position={"absolute"} 
+                        className="yellow" 
+                        w={"full"} 
+                        minH={"100vh"} 
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        overflow="hidden"
+                    >
+                        {/* Video Background */}
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            style={{
+                                position: "absolute",
+                                top: "50%",
+                                left: "50%",
+                                transform: "translate(-50%, -50%)",
+                                minWidth: "100%",
+                                minHeight: "100%",
+                                width: "auto",
+                                height: "auto",
+                                zIndex: 0,
+                                objectFit: "cover",
+                            }}
+                        >
+                            <source src="/videos/kingdoms/protista-video.mp4" type="video/mp4" />
+                        </video>
+
+                        <Box
+                            position="absolute"
+                            top={0}
+                            left={0}
+                            right={0}
+                            bottom={0}
+                            bgGradient={"linear(to-r, blackAlpha.700, blackAlpha.400)"}
+                            zIndex={1}
+                        />
+                        <Grid 
+                            templateColumns="repeat(2, 1fr)"
+                            position="relative"
+                            zIndex={2}
+                        >
+                            <GridItem
+                                colSpan={1}
+                                display="flex"
+                                justifyContent="center"
+                                alignItems="center"
+                                px={10}
+                            >
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform="rotate(30deg)"
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-1}
+                                    bg="blackAlpha.700"
+                                    left="300px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="600px"
+                                    transform="rotate(30deg)"
+                                    rounded="full"
+                                    position="absolute"
+                                    zIndex={-2}
+                                    bg="whiteAlpha.500"
+                                    left="150px"
+                                ></Box>
+                                <Box
+                                    w="300px"
+                                    h="300px"
+                                    rounded="full"
+                                    display="flex"
+                                    justifyContent="center"
+                                    alignItems="center"
+                                    shadow="lg"
+                                    overflow="hidden"
+                                    bg="purple.400"
+                                    p={6}
+                                >
+                                    <Image
+                                        src="/images/home/kingdoms/protista-logo.svg"
+                                        alt="Protista Logo"
+                                        w="full"
+                                        h="full"
+                                        objectFit="contain"
+                                    />
+                                </Box>
+                            </GridItem>
+                            <GridItem
+                                colSpan={1}
+                                px={10}
+                                color="white"
+                            >
+                                <Heading
+                                    fontSize="7xl"
+                                    textTransform="uppercase"
+                                    my={4}
+                                    textShadow="2px 2px 4px rgba(0,0,0,0.5)"
+                                >
+                                    Khởi sinh
+                                </Heading>
+                                <Text
+                                    fontSize="xl"
+                                    textAlign="justify"
+                                    textShadow="1px 1px 2px rgba(0,0,0,0.5)"
+                                >
+                                    Vương quốc Khởi sinh bao gồm các sinh vật đơn bào và đa bào đơn giản như tảo và động vật nguyên sinh.
+                                    Chúng thường sống trong môi trường nước và có vai trò quan trọng trong chuỗi thức ăn và các hệ sinh thái nước.
+                                    Protista có khả năng di chuyển và phản ứng với môi trường xung quanh, đồng thời tham gia vào quá trình phân hủy chất hữu cơ và chu trình dinh dưỡng.
+                                </Text>
+                            </GridItem>
+                        </Grid>
+                    </Box>
             </Box>
             
         </Box>
