@@ -100,11 +100,11 @@ function Header() {
                     </Link>
                     <Link 
                         as={RouterLink} 
-                        to="/hierarchy" fontSize="lg" 
+                        to="/explore" fontSize="lg" 
                         fontWeight="semibold"
                         _hover={{ textDecoration: "none", color: "black" }}
                     >
-                        Hierarchy
+                        Khám phá
                     </Link>
                 </HStack>
             </Flex>

@@ -7,7 +7,7 @@ import MainLayout from "../layouts/MainLayout.jsx";
 
 //pages
 import Home from "../pages/Home.jsx";
-import Hierarchy from "../pages/Hierarchy.jsx";
+import Explore from "../pages/Explore.jsx";
 
 const router = createBrowserRouter([
     {
@@ -18,15 +18,9 @@ const router = createBrowserRouter([
                 path: "",
                 element: <Home />
             },
-        ]
-    },
-    {
-        path: "/hierarchy",
-        element: <MainLayout />,
-        children: [
             {
-                path: "/hierarchy",
-                element: <Hierarchy />
+                path: "explore",
+                element: <Explore />
             }
         ]
     }

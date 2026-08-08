@@ -100,11 +100,8 @@ function Footer() {
                                 <Link as={RouterLink} to="/" color="gray.400" _hover={{ color: "white" }}>
                                 Trang chủ
                                 </Link>
-                                <Link as={RouterLink} to="/hierarchy" color="gray.400" _hover={{ color: "white" }}>
-                                Hierarchy
-                                </Link>
                                 <Link as={RouterLink} to="/explore" color="gray.400" _hover={{ color: "white" }}>
-                                Explore
+                                Khám phá
                                 </Link>
                             </Box>
                         </Flex>
