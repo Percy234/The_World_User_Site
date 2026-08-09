@@ -31,21 +31,19 @@ function Home() {
     useGSAP(() => {
         const tl = gsap.timeline({ delay: 0.3 });
 
-        // 1. Text turns green and nudges up
-        tl.to(introText.current, {
-            color: "#27cf64",
-            textShadow: "0 0 20px #27cf64ff",
-            y: -50,
+        // 1. Background starts pulling up AND text simultaneously nudges up & turns green
+        tl.to(domePathRef.current, {
+            attr: { d: "M 0,0 L 1,0 L 1,0.58 Q 0.5,0.07 0,0.58 Z" },
             duration: 0.6,
             ease: "power2.out",
         })
-            // 2. Pull up keeping exact middle peak height at 0.325 while nudging side edges slightly up to 0.58
-            .to(domePathRef.current, {
-                attr: { d: "M 0,0 L 1,0 L 1,0.58 Q 0.5,0.07 0,0.58 Z" },
-                duration: 0.5,
+            .to(introText.current, {
+                color: "#27cf64",
+                y: -50,
+                duration: 0.6,
                 ease: "power2.out",
-            }, "+=0.1")
-            // 3. Pause 0.2s in middle, then pull up rest of the way off screen
+            }, "<")
+            // 2. Pause 0.2s in middle, then pull up rest of the way off screen
             .to(domePathRef.current, {
                 attr: { d: "M 0,0 L 1,0 L 1,-0.35 Q 0.5,-0.75 0,-0.35 Z" },
                 duration: 0.5,
@@ -57,49 +55,7 @@ function Home() {
                 }
             }, "+=0.2");
 
-        // 4. Larger side-to-side sway animations on scroll & mouse move for 4 decorative shapes
-        gsap.to(".hero-deco-1", {
-            x: 220,
-            y: -25,
-            scrollTrigger: {
-                trigger: container.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: 1,
-            }
-        });
-        gsap.to(".hero-deco-2", {
-            x: -260,
-            scale: 1.35,
-            scrollTrigger: {
-                trigger: container.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: 1,
-            }
-        });
-        gsap.to(".hero-deco-3", {
-            x: 200,
-            rotate: 90,
-            scrollTrigger: {
-                trigger: container.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: 1,
-            }
-        });
-        gsap.to(".hero-deco-4", {
-            x: -230,
-            rotate: 360,
-            scrollTrigger: {
-                trigger: container.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: 1,
-            }
-        });
-
-        // Mouse movement parallax effect (moving mouse up/down shifts shapes further left/right)
+        // 4. Mouse movement parallax effect only (moving mouse up/down shifts shapes left/right, scroll ignored)
         const handleMouseMove = (e) => {
             const moveVal = (e.clientY / window.innerHeight - 0.5) * 160;
             gsap.to(".hero-deco-1", { xPercent: moveVal * 1.5, duration: 0.6, ease: "power1.out" });

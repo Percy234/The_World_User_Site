@@ -79,7 +79,7 @@ function Header() {
                             boxSize="60px"
                         />
                         <Heading as="h1" size="md">
-                            The Earth
+                            Trái Đất
                         </Heading>
                     </HStack>
                 </Link>
@@ -96,7 +96,7 @@ function Header() {
                         fontWeight="semibold"
                         _hover={{ textDecoration: "none", color: "black" }}
                     >
-                        Home
+                        Trang chủ
                     </Link>
                     <Link 
                         as={RouterLink} 
