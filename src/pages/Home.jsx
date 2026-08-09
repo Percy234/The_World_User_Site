@@ -20,9 +20,13 @@ function Home() {
     const container = useRef();
     const container_2 = useRef();
     const container_3 = useRef();
+    const container_stats = useRef();
     const introOverlay = useRef();
     const introText = useRef();
     const domePathRef = useRef();
+    const numRef1 = useRef();
+    const numRef2 = useRef();
+    const numRef3 = useRef();
 
     useGSAP(() => {
         const tl = gsap.timeline({ delay: 0.3 });
@@ -109,6 +113,124 @@ function Home() {
 
     }, {
         scope: container,
+    })
+
+    // Animation for full-screen statistics section (2 left, 1 right + number counters - runs strictly ONCE)
+    useGSAP(() => {
+        gsap.fromTo(".stat-block-left-1",
+            { x: -140, opacity: 0 },
+            {
+                x: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".stat-block-left-1",
+                    start: "top 85%",
+                    once: true,
+                }
+            }
+        );
+
+        gsap.fromTo(".stat-block-right",
+            { x: 140, opacity: 0 },
+            {
+                x: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".stat-block-right",
+                    start: "top 85%",
+                    once: true,
+                }
+            }
+        );
+
+        gsap.fromTo(".stat-block-left-2",
+            { x: -140, opacity: 0 },
+            {
+                x: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".stat-block-left-2",
+                    start: "top 85%",
+                    once: true,
+                }
+            }
+        );
+
+        // Number counter animations (strictly run ONCE and lock final values)
+        const obj1 = { val: 0 };
+        gsap.to(obj1, {
+            val: 10,
+            duration: 2.2,
+            ease: "power1.out",
+            scrollTrigger: {
+                trigger: ".stat-block-left-1",
+                start: "top 85%",
+                once: true,
+            },
+            onUpdate: () => {
+                if (numRef1.current) {
+                    numRef1.current.innerText = Math.floor(obj1.val) + " Triệu";
+                }
+            },
+            onComplete: () => {
+                if (numRef1.current) {
+                    numRef1.current.innerText = "10 Triệu";
+                }
+            }
+        });
+
+        const obj2 = { val: 0 };
+        gsap.to(obj2, {
+            val: 71,
+            duration: 2.2,
+            ease: "power1.out",
+            scrollTrigger: {
+                trigger: ".stat-block-right",
+                start: "top 85%",
+                once: true,
+            },
+            onUpdate: () => {
+                if (numRef2.current) {
+                    numRef2.current.innerText = Math.floor(obj2.val) + "%";
+                }
+            },
+            onComplete: () => {
+                if (numRef2.current) {
+                    numRef2.current.innerText = "71%";
+                }
+            }
+        });
+
+        const obj3 = { val: 0 };
+        gsap.to(obj3, {
+            val: 4.5,
+            duration: 2.2,
+            ease: "power1.out",
+            scrollTrigger: {
+                trigger: ".stat-block-left-2",
+                start: "top 85%",
+                once: true,
+            },
+            onUpdate: () => {
+                if (numRef3.current) {
+                    numRef3.current.innerText = obj3.val.toFixed(1) + " Tỷ";
+                }
+            },
+            onComplete: () => {
+                if (numRef3.current) {
+                    numRef3.current.innerText = "4.5 Tỷ";
+                }
+            }
+        });
+
+    }, {
+        scope: container_stats,
     })
     useGSAP(() => {
         gsap.fromTo(".dna-heading",
@@ -344,6 +466,252 @@ function Home() {
                     >
                         TRÁI ĐẤT
                     </Heading>
+                </Box>
+            </Box>
+
+            {/* Thống kê sinh vật, diện tích, năm tuổi (Full-screen Section with Floating Offset Black Shadow Cards) */}
+            <Box
+                ref={container_stats}
+                minH="100vh"
+                bg="white"
+                display="flex"
+                flexDirection="column"
+                justifyContent="center"
+                alignItems="center"
+                position="relative"
+                py={20}
+                px={{ base: 6, md: 16 }}
+                overflow="hidden"
+            >
+                <Box maxW="1200px" w="100%">
+                    {/* Block 1: Card Left, Info Right */}
+                    <Box
+                        display="grid"
+                        gridTemplateColumns={{ base: "1fr", md: "440px 1fr" }}
+                        gap={{ base: 6, md: 16 }}
+                        alignItems="center"
+                        w="100%"
+                        mb={16}
+                        role="group"
+                    >
+                        <Box
+                            className="stat-block-left-1"
+                            position="relative"
+                            w="100%"
+                            cursor="pointer"
+                        >
+                            {/* Black offset backing card (bottom-left 6px) */}
+                            <Box
+                                position="absolute"
+                                top="6px"
+                                left="-6px"
+                                w="100%"
+                                h="100%"
+                                bg="black"
+                                zIndex={1}
+                            />
+                            {/* Main white card with 6px border */}
+                            <Box
+                                position="relative"
+                                zIndex={2}
+                                w="100%"
+                                p={8}
+                                bg="white"
+                                border="6px solid"
+                                borderColor="green.500"
+                                borderRadius="none"
+                                transition="all 0.25s ease-in-out"
+                                _groupHover={{
+                                    transform: "translate(-6px, 6px)",
+                                    borderColor: "black",
+                                }}
+                            >
+                                <Text
+                                    ref={numRef1}
+                                    fontSize={{ base: "4xl", md: "6xl" }}
+                                    fontWeight="extrabold"
+                                    color="green.500"
+                                    lineHeight="1"
+                                    mb={2}
+                                >
+                                    0 Triệu
+                                </Text>
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                    Loài Sinh Vật
+                                </Heading>
+                            </Box>
+                        </Box>
+
+                        {/* Clean Text in Empty Space on Right (no border, no box) */}
+                        <Box
+                            pointerEvents="none"
+                            opacity={0}
+                            transform="translateX(20px)"
+                            transition="all 0.35s ease-in-out"
+                            _groupHover={{
+                                opacity: 1,
+                                transform: "translateX(0)",
+                            }}
+                            pl={{ md: 4 }}
+                        >
+                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                                Trái Đất là ngôi nhà đa dạng sinh học vô cùng phong phú với hơn 10 triệu loài sinh vật cùng sinh sống, tạo nên sự cân bằng kỳ diệu của hệ sinh thái toàn cầu.
+                            </Text>
+                        </Box>
+                    </Box>
+
+                    {/* Block 2: Info Left, Card Right */}
+                    <Box
+                        display="grid"
+                        gridTemplateColumns={{ base: "1fr", md: "1fr 440px" }}
+                        gap={{ base: 6, md: 16 }}
+                        alignItems="center"
+                        w="100%"
+                        mb={16}
+                        role="group"
+                    >
+                        {/* Clean Text in Empty Space on Left (no border, no box) */}
+                        <Box
+                            pointerEvents="none"
+                            opacity={0}
+                            transform="translateX(-20px)"
+                            transition="all 0.35s ease-in-out"
+                            _groupHover={{
+                                opacity: 1,
+                                transform: "translateX(0)",
+                            }}
+                            pr={{ md: 4 }}
+                            order={{ base: 2, md: 1 }}
+                        >
+                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                                Đại dương mênh mông bao phủ tới 71% bề mặt Trái Đất, điều hòa khí hậu toàn cầu và là chiếc nôi duy trì sự sống muôn loài.
+                            </Text>
+                        </Box>
+
+                        <Box
+                            className="stat-block-right"
+                            position="relative"
+                            w="100%"
+                            cursor="pointer"
+                            order={{ base: 1, md: 2 }}
+                        >
+                            {/* Black offset backing card (bottom-left 6px) */}
+                            <Box
+                                position="absolute"
+                                top="6px"
+                                left="-6px"
+                                w="100%"
+                                h="100%"
+                                bg="black"
+                                zIndex={1}
+                            />
+                            {/* Main white card with 6px border */}
+                            <Box
+                                position="relative"
+                                zIndex={2}
+                                w="100%"
+                                p={8}
+                                bg="white"
+                                border="6px solid"
+                                borderColor="green.500"
+                                borderRadius="none"
+                                transition="all 0.25s ease-in-out"
+                                _groupHover={{
+                                    transform: "translate(-6px, 6px)",
+                                    borderColor: "black",
+                                }}
+                            >
+                                <Text
+                                    ref={numRef2}
+                                    fontSize={{ base: "4xl", md: "6xl" }}
+                                    fontWeight="extrabold"
+                                    color="green.500"
+                                    lineHeight="1"
+                                    mb={2}
+                                >
+                                    0%
+                                </Text>
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                    Diện Tích Bao Phủ Bởi Nước
+                                </Heading>
+                            </Box>
+                        </Box>
+                    </Box>
+
+                    {/* Block 3: Card Left, Info Right */}
+                    <Box
+                        display="grid"
+                        gridTemplateColumns={{ base: "1fr", md: "440px 1fr" }}
+                        gap={{ base: 6, md: 16 }}
+                        alignItems="center"
+                        w="100%"
+                        role="group"
+                    >
+                        <Box
+                            className="stat-block-left-2"
+                            position="relative"
+                            w="100%"
+                            cursor="pointer"
+                        >
+                            {/* Black offset backing card (bottom-left 6px) */}
+                            <Box
+                                position="absolute"
+                                top="6px"
+                                left="-6px"
+                                w="100%"
+                                h="100%"
+                                bg="black"
+                                zIndex={1}
+                            />
+                            {/* Main white card with 6px border */}
+                            <Box
+                                position="relative"
+                                zIndex={2}
+                                w="100%"
+                                p={8}
+                                bg="white"
+                                border="6px solid"
+                                borderColor="green.500"
+                                borderRadius="none"
+                                transition="all 0.25s ease-in-out"
+                                _groupHover={{
+                                    transform: "translate(-6px, 6px)",
+                                    borderColor: "black",
+                                }}
+                            >
+                                <Text
+                                    ref={numRef3}
+                                    fontSize={{ base: "4xl", md: "6xl" }}
+                                    fontWeight="extrabold"
+                                    color="green.500"
+                                    lineHeight="1"
+                                    mb={2}
+                                >
+                                    0 Tỷ
+                                </Text>
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                    Năm Tuổi Lịch Sử
+                                </Heading>
+                            </Box>
+                        </Box>
+
+                        {/* Clean Text in Empty Space on Right (no border, no box) */}
+                        <Box
+                            pointerEvents="none"
+                            opacity={0}
+                            transform="translateX(20px)"
+                            transition="all 0.35s ease-in-out"
+                            _groupHover={{
+                                opacity: 1,
+                                transform: "translateX(0)",
+                            }}
+                            pl={{ md: 4 }}
+                        >
+                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                                Hơn 4.5 tỷ năm tiến hóa kiên cường và kiến tạo bão táp, Trái Đất đã và đang xây dựng môi trường tuyệt vời nuôi dưỡng mọi mầm sống.
+                            </Text>
+                        </Box>
+                    </Box>
                 </Box>
             </Box>
 
