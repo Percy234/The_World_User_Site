@@ -454,7 +454,6 @@ function Home() {
                             className="stat-block-left-1"
                             position="relative"
                             w="100%"
-                            cursor="pointer"
                         >
                             {/* Black offset backing card (bottom-left 6px) */}
                             <Box
@@ -548,7 +547,6 @@ function Home() {
                             className="stat-block-right"
                             position="relative"
                             w="100%"
-                            cursor="pointer"
                             order={{ base: 1, md: 2 }}
                         >
                             {/* Black offset backing card (bottom-left 6px) */}
@@ -607,7 +605,6 @@ function Home() {
                             className="stat-block-left-2"
                             position="relative"
                             w="100%"
-                            cursor="pointer"
                         >
                             {/* Black offset backing card (bottom-left 6px) */}
                             <Box
