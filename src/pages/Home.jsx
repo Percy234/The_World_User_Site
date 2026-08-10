@@ -21,41 +21,12 @@ function Home() {
     const container_2 = useRef();
     const container_3 = useRef();
     const container_stats = useRef();
-    const introOverlay = useRef();
-    const introText = useRef();
-    const domePathRef = useRef();
     const numRef1 = useRef();
     const numRef2 = useRef();
     const numRef3 = useRef();
 
     useGSAP(() => {
-        const tl = gsap.timeline({ delay: 0.3 });
-
-        // 1. Background starts pulling up AND text simultaneously nudges up & turns green
-        tl.to(domePathRef.current, {
-            attr: { d: "M 0,0 L 1,0 L 1,0.58 Q 0.5,0.07 0,0.58 Z" },
-            duration: 0.6,
-            ease: "power2.out",
-        })
-            .to(introText.current, {
-                color: "#27cf64",
-                y: -50,
-                duration: 0.6,
-                ease: "power2.out",
-            }, "<")
-            // 2. Pause 0.2s in middle, then pull up rest of the way off screen
-            .to(domePathRef.current, {
-                attr: { d: "M 0,0 L 1,0 L 1,-0.35 Q 0.5,-0.75 0,-0.35 Z" },
-                duration: 0.5,
-                ease: "power2.in",
-                onComplete: () => {
-                    if (introOverlay.current) {
-                        introOverlay.current.style.display = "none";
-                    }
-                }
-            }, "+=0.2");
-
-        // 4. Mouse movement parallax effect only (moving mouse up/down shifts shapes left/right, scroll ignored)
+        // Mouse movement parallax effect only (moving mouse up/down shifts shapes left/right, scroll ignored)
         const handleMouseMove = (e) => {
             const moveVal = (e.clientY / window.innerHeight - 0.5) * 160;
             gsap.to(".hero-deco-1", { xPercent: moveVal * 1.5, duration: 0.6, ease: "power1.out" });
@@ -287,16 +258,19 @@ function Home() {
                 bgPosition="center"
                 bgRepeat="no-repeat"
             >
-                {/* SVG ClipPath Definition for Hemisphere/Dome Arc animation */}
-                <svg width="0" height="0" style={{ position: "absolute" }}>
-                    <defs>
-                        <clipPath id="domeClip" clipPathUnits="objectBoundingBox">
-                            <path ref={domePathRef} d="M 0,0 L 1,0 L 1,1 Q 0.5,1 0,1 Z" />
-                        </clipPath>
-                    </defs>
-                </svg>
+                {/* Subtle black overlay covering background image */}
+                <Box
+                    position="absolute"
+                    top={0}
+                    left={0}
+                    w="100%"
+                    h="100%"
+                    bg="rgba(0, 0, 0, 0.4)"
+                    zIndex={1}
+                    pointerEvents="none"
+                />
 
-                {/* Subtitle text and 4 decorative shapes under grey overlay (zIndex={5}) */}
+                {/* Subtitle text and 4 decorative shapes (zIndex={5}) */}
                 <Box
                     position="absolute"
                     top={0}
@@ -335,7 +309,7 @@ function Home() {
                         opacity={0.9}
                     >
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                         </svg>
                     </Box>
 
@@ -348,7 +322,7 @@ function Home() {
                         opacity={0.9}
                     >
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                         </svg>
                     </Box>
 
@@ -383,23 +357,7 @@ function Home() {
                     </Text>
                 </Box>
 
-                {/* Intro Screen Overlay #545454 */}
-                <Box
-                    ref={introOverlay}
-                    position="absolute"
-                    top={0}
-                    left={0}
-                    w="100%"
-                    h="100%"
-                    bg="#545454"
-                    zIndex={10}
-                    style={{
-                        clipPath: "url(#domeClip)",
-                        WebkitClipPath: "url(#domeClip)"
-                    }}
-                />
-
-                {/* Text TRÁI ĐẤT (stays visible on screen after overlay retracts) */}
+                {/* Text TRÁI ĐẤT */}
                 <Box
                     position="absolute"
                     top={0}
@@ -413,11 +371,11 @@ function Home() {
                     pointerEvents="none"
                 >
                     <Heading
-                        ref={introText}
                         fontSize={{ base: "4xl", md: "7xl", lg: "8xl" }}
                         textTransform="uppercase"
                         letterSpacing={4}
                         color="white"
+                        transform="translateY(-50px)"
                         fontWeight="bold"
                     >
                         TRÁI ĐẤT

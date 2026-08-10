@@ -1,0 +1,462 @@
+import { useState } from 'react';
+import {
+    Box,
+    VStack,
+    HStack,
+    Text,
+    Heading,
+    Accordion,
+    AccordionItem,
+    AccordionButton,
+    AccordionPanel,
+    Input,
+    InputGroup,
+    InputLeftElement,
+    InputRightElement,
+    Button,
+    Flex,
+    Skeleton,
+    IconButton,
+    Divider
+} from '@chakra-ui/react';
+import { SearchIcon, RepeatIcon, ChevronRightIcon, CloseIcon } from '@chakra-ui/icons';
+import { TAXONOMY_LEVELS, fetchTaxonomyList } from '../services/api';
+
+function ExploreSidebar({ selectedItem, onSelectItem }) {
+    const [loadedData, setLoadedData] = useState({});
+    const [loadingState, setLoadingState] = useState({});
+    const [errorState, setErrorState] = useState({});
+    const [searchTerms, setSearchTerms] = useState({});
+    const [globalSearch, setGlobalSearch] = useState('');
+    const [expandedIndex, setExpandedIndex] = useState([]);
+
+    const loadLevelData = async (key) => {
+        setLoadingState((prev) => ({ ...prev, [key]: true }));
+        setErrorState((prev) => ({ ...prev, [key]: null }));
+        try {
+            const data = await fetchTaxonomyList(key);
+            setLoadedData((prev) => ({ ...prev, [key]: data }));
+        } catch (err) {
+            console.error(`Failed to load ${key}:`, err);
+            setErrorState((prev) => ({
+                ...prev,
+                [key]: 'Không thể kết nối đến máy chủ API (port 3000).'
+            }));
+        } finally {
+            setLoadingState((prev) => ({ ...prev, [key]: false }));
+        }
+    };
+
+    const handleAccordionChange = (expandedIndexes) => {
+        const indexes = Array.isArray(expandedIndexes) ? expandedIndexes : [expandedIndexes];
+        setExpandedIndex(indexes);
+
+        indexes.forEach((idx) => {
+            if (idx !== undefined && idx !== null && idx >= 0) {
+                const level = TAXONOMY_LEVELS[idx];
+                if (level && !loadedData[level.key] && !loadingState[level.key]) {
+                    loadLevelData(level.key);
+                }
+            }
+        });
+    };
+
+    const handleItemClick = (item, level) => {
+        if (onSelectItem) {
+            onSelectItem(item, level);
+        }
+    };
+
+    const handleSearchChange = (key, value) => {
+        setSearchTerms((prev) => ({ ...prev, [key]: value }));
+    };
+
+    return (
+        <Box
+            w="100%"
+            h="100%"
+            minH="calc(100vh - 85px)"
+            bg="white"
+            borderRight="2px solid black"
+            borderRadius="0"
+            py={4}
+            px={3}
+            display="flex"
+            flexDirection="column"
+        >
+            <VStack align="stretch" spacing={3}>
+                {/* Header */}
+                <Box pb={1}>
+                    <Heading size="xs" color="gray.900" fontWeight="900" textTransform="uppercase" letterSpacing="1px">
+                        Phân Loại Học
+                    </Heading>
+                </Box>
+
+                {/* Global Search Bar - Floating Style with Press-Down Focus/Hover */}
+                <Box position="relative" mb={1} ml="4px" w="calc(100% - 6px)">
+                    <Box
+                        position="absolute"
+                        top="3px"
+                        left="-3px"
+                        w="100%"
+                        h="100%"
+                        bg="black"
+                        zIndex={1}
+                    />
+                    <InputGroup
+                        size="sm"
+                        position="relative"
+                        zIndex={2}
+                        transition="transform 0.15s ease-in-out"
+                        _hover={{
+                            transform: "translate(-3px, 3px)"
+                        }}
+                        _focusWithin={{
+                            transform: "translate(-3px, 3px)"
+                        }}
+                    >
+                        <InputLeftElement pointerEvents="none" h="38px">
+                            <SearchIcon color="gray.600" boxSize="13px" />
+                        </InputLeftElement>
+                        <Input
+                            placeholder="Tìm kiếm nhanh..."
+                            h="38px"
+                            borderRadius="0"
+                            border="3px solid black"
+                            fontSize="xs"
+                            fontWeight="bold"
+                            bg="white"
+                            value={globalSearch}
+                            onChange={(e) => setGlobalSearch(e.target.value)}
+                            _placeholder={{ color: "gray.400", fontWeight: "normal" }}
+                            _hover={{ bg: "gray.50" }}
+                            _focus={{ bg: "white", borderColor: "black", boxShadow: "none" }}
+                        />
+                        {globalSearch && (
+                            <InputRightElement h="38px">
+                                <IconButton
+                                    size="xs"
+                                    variant="ghost"
+                                    borderRadius="0"
+                                    icon={<CloseIcon boxSize="8px" />}
+                                    onClick={() => setGlobalSearch('')}
+                                    aria-label="Clear search"
+                                />
+                            </InputRightElement>
+                        )}
+                    </InputGroup>
+                </Box>
+
+                <Divider borderColor="gray.300" />
+
+                {/* Accordion List */}
+                <Accordion
+                    allowMultiple
+                    index={expandedIndex}
+                    onChange={handleAccordionChange}
+                    border="none"
+                >
+                    {TAXONOMY_LEVELS.map((level, levelIdx) => {
+                        const items = loadedData[level.key] || [];
+                        const isLoading = loadingState[level.key];
+                        const errorMsg = errorState[level.key];
+
+                        const levelSearch = (searchTerms[level.key] || '').toLowerCase();
+                        const filterQuery = (globalSearch || levelSearch).toLowerCase();
+
+                        const filteredItems = items.filter(
+                            (item) =>
+                                (item.normal_name && item.normal_name.toLowerCase().includes(filterQuery)) ||
+                                (item.science_name && item.science_name.toLowerCase().includes(filterQuery))
+                        );
+
+                        const isExpanded = expandedIndex.includes(levelIdx);
+
+                        return (
+                            <Box key={level.key} position="relative" mb={3} ml="4px" w="calc(100% - 6px)">
+                                {/* Black offset backing shadow card */}
+                                <Box
+                                    position="absolute"
+                                    top="4px"
+                                    left="-4px"
+                                    w="100%"
+                                    h="100%"
+                                    bg="black"
+                                    zIndex={1}
+                                />
+
+                                {/* Main floating card */}
+                                <AccordionItem
+                                    sx={{
+                                        borderTopWidth: "4px !important",
+                                        borderBottomWidth: "4px !important",
+                                        borderLeftWidth: "4px !important",
+                                        borderRightWidth: "4px !important",
+                                        borderStyle: "solid !important",
+                                        borderColor: "black !important",
+                                    }}
+                                    borderRadius="0"
+                                    bg={isExpanded ? "green.500" : "white"}
+                                    position="relative"
+                                    zIndex={2}
+                                    transform={isExpanded ? "translate(-4px, 4px)" : "none"}
+                                    transition="transform 0.15s ease-in-out"
+                                    _hover={{
+                                        transform: "translate(-4px, 4px)"
+                                    }}
+                                >
+                                    <h2>
+                                        <AccordionButton
+                                            role="group"
+                                            py={2.5}
+                                            px={3}
+                                            position="relative"
+                                            overflow="hidden"
+                                            bg={isExpanded ? "green.500" : "white"}
+                                            borderRadius="0"
+                                            _before={{
+                                                content: '""',
+                                                position: "absolute",
+                                                top: "-4px",
+                                                left: "-4px",
+                                                right: "-4px",
+                                                bottom: "-4px",
+                                                bg: "green.500",
+                                                transform: isExpanded ? "scaleX(1)" : "scaleX(0)",
+                                                transformOrigin: "left",
+                                                transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                                                zIndex: 1
+                                            }}
+                                            _hover={{
+                                                _before: {
+                                                    transform: "scaleX(1)"
+                                                }
+                                            }}
+                                        >
+                                            <Flex flex="1" textAlign="left" align="center" position="relative" zIndex={2}>
+                                                <Text
+                                                    fontWeight="800"
+                                                    fontSize="xs"
+                                                    color={isExpanded ? "white" : "gray.900"}
+                                                    textTransform="uppercase"
+                                                    letterSpacing="0.5px"
+                                                    transition="color 0.2s ease"
+                                                    _groupHover={{ color: "white" }}
+                                                >
+                                                    {level.name}
+                                                </Text>
+                                            </Flex>
+
+                                            <ChevronRightIcon
+                                                color={isExpanded ? "white" : "black"}
+                                                boxSize="18px"
+                                                transform={isExpanded ? "rotate(90deg)" : "none"}
+                                                transition="all 0.2s ease"
+                                                position="relative"
+                                                zIndex={2}
+                                                _groupHover={{ color: "white" }}
+                                            />
+                                        </AccordionButton>
+                                    </h2>
+
+                                    <AccordionPanel pb={3} px={3} pt={2} bg="white" borderRadius="0" borderTop="3px solid black">
+                                        {/* Loading State */}
+                                        {isLoading && (
+                                            <VStack py={2} spacing={2} align="stretch">
+                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
+                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
+                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
+                                            </VStack>
+                                        )}
+
+                                        {/* Error State */}
+                                        {!isLoading && errorMsg && (
+                                            <VStack py={2} px={2} spacing={1.5} align="center" bg="red.50" border="1px solid red" borderRadius="0" my={1}>
+                                                <Text fontSize="10px" color="red.600" textAlign="center" fontWeight="bold">
+                                                    {errorMsg}
+                                                </Text>
+                                                <Button
+                                                    size="xs"
+                                                    leftIcon={<RepeatIcon />}
+                                                    colorScheme="red"
+                                                    variant="outline"
+                                                    borderRadius="0"
+                                                    onClick={() => loadLevelData(level.key)}
+                                                >
+                                                    Thử lại
+                                                </Button>
+                                            </VStack>
+                                        )}
+
+                                        {/* Loaded Item List */}
+                                        {!isLoading && !errorMsg && loadedData[level.key] && (
+                                            <VStack align="stretch" spacing={2.5}>
+                                                {items.length > 5 && !globalSearch && (
+                                                    <Box position="relative" my={1} ml="3px" w="calc(100% - 4px)">
+                                                        <Box
+                                                            position="absolute"
+                                                            top="2px"
+                                                            left="-2px"
+                                                            w="100%"
+                                                            h="100%"
+                                                            bg="black"
+                                                            zIndex={1}
+                                                        />
+                                                        <InputGroup
+                                                            size="xs"
+                                                            position="relative"
+                                                            zIndex={2}
+                                                            transition="transform 0.15s ease-in-out"
+                                                            _hover={{
+                                                                transform: "translate(-2px, 2px)"
+                                                            }}
+                                                            _focusWithin={{
+                                                                transform: "translate(-2px, 2px)"
+                                                            }}
+                                                        >
+                                                            <InputLeftElement pointerEvents="none">
+                                                                <SearchIcon color="gray.500" boxSize="10px" />
+                                                            </InputLeftElement>
+                                                            <Input
+                                                                placeholder={`Lọc ${level.name.toLowerCase()}...`}
+                                                                borderRadius="0"
+                                                                bg="white"
+                                                                border="2px solid black"
+                                                                fontSize="10px"
+                                                                fontWeight="medium"
+                                                                value={searchTerms[level.key] || ''}
+                                                                onChange={(e) => handleSearchChange(level.key, e.target.value)}
+                                                                _hover={{ bg: "gray.50" }}
+                                                                _focus={{ bg: "white", borderColor: "black", boxShadow: "none" }}
+                                                            />
+                                                        </InputGroup>
+                                                    </Box>
+                                                )}
+
+                                                {filteredItems.length === 0 ? (
+                                                    <Box textAlign="center" py={3} px={2}>
+                                                        <Text fontSize="11px" color="gray.500" fontWeight="bold">
+                                                            {items.length === 0
+                                                                ? 'Chưa có dữ liệu.'
+                                                                : 'Không có kết quả.'}
+                                                        </Text>
+                                                    </Box>
+                                                ) : (
+                                                    <VStack
+                                                        align="stretch"
+                                                        spacing={2.5}
+                                                        maxH="240px"
+                                                        overflowY="auto"
+                                                        pr={1}
+                                                        pb={1}
+                                                        pl={1}
+                                                        sx={{
+                                                            '&::-webkit-scrollbar': {
+                                                                width: '4px',
+                                                            },
+                                                            '&::-webkit-scrollbar-thumb': {
+                                                                background: 'black',
+                                                            },
+                                                        }}
+                                                    >
+                                                        {filteredItems.map((item) => {
+                                                            const isSelected = selectedItem?._id === item._id;
+                                                            return (
+                                                                <Box key={item._id || item.id || item.science_name} position="relative" ml="4px" w="calc(100% - 6px)" role="group">
+                                                                    {/* Sub-item Black offset backing shadow card */}
+                                                                    <Box
+                                                                        position="absolute"
+                                                                        top="3px"
+                                                                        left="-3px"
+                                                                        w="100%"
+                                                                        h="100%"
+                                                                        bg="black"
+                                                                        zIndex={1}
+                                                                    />
+
+                                                                    {/* Sub-item Main Floating Card */}
+                                                                    <Box
+                                                                        position="relative"
+                                                                        zIndex={2}
+                                                                        p={2}
+                                                                        borderRadius="0"
+                                                                        cursor="pointer"
+                                                                        overflow="hidden"
+                                                                        bg={isSelected ? "green.500" : "white"}
+                                                                        sx={{
+                                                                            borderTopWidth: "3px !important",
+                                                                            borderBottomWidth: "3px !important",
+                                                                            borderLeftWidth: "3px !important",
+                                                                            borderRightWidth: "3px !important",
+                                                                            borderStyle: "solid !important",
+                                                                            borderColor: "black !important",
+                                                                        }}
+                                                                        transform={isSelected ? "translate(-3px, 3px)" : "none"}
+                                                                        transition="all 0.15s ease-in-out"
+                                                                        _before={{
+                                                                            content: '""',
+                                                                            position: "absolute",
+                                                                            top: "-3px",
+                                                                            left: "-3px",
+                                                                            right: "-3px",
+                                                                            bottom: "-3px",
+                                                                            bg: "green.500",
+                                                                            transform: isSelected ? "scaleX(1)" : "scaleX(0)",
+                                                                            transformOrigin: "left",
+                                                                            transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                                                                            zIndex: 1
+                                                                        }}
+                                                                        _hover={{
+                                                                            transform: "translate(-3px, 3px)",
+                                                                            _before: {
+                                                                                transform: "scaleX(1)"
+                                                                            }
+                                                                        }}
+                                                                        onClick={() => handleItemClick(item, level)}
+                                                                    >
+                                                                        <Box overflow="hidden" position="relative" zIndex={2}>
+                                                                            <Text
+                                                                                fontSize="xs"
+                                                                                fontWeight={isSelected ? "900" : "700"}
+                                                                                color={isSelected ? "white" : "gray.900"}
+                                                                                isTruncated
+                                                                                lineHeight="tight"
+                                                                                transition="color 0.2s ease"
+                                                                                _groupHover={{ color: "white" }}
+                                                                            >
+                                                                                {item.normal_name || item.science_name}
+                                                                            </Text>
+                                                                            {item.science_name && (
+                                                                                <Text
+                                                                                    fontSize="9px"
+                                                                                    color={isSelected ? "white" : "gray.600"}
+                                                                                    fontStyle="italic"
+                                                                                    fontWeight="medium"
+                                                                                    isTruncated
+                                                                                    transition="color 0.2s ease"
+                                                                                    _groupHover={{ color: "white" }}
+                                                                                >
+                                                                                    {item.science_name}
+                                                                                </Text>
+                                                                            )}
+                                                                        </Box>
+                                                                    </Box>
+                                                                </Box>
+                                                            );
+                                                        })}
+                                                    </VStack>
+                                                )}
+                                            </VStack>
+                                        )}
+                                    </AccordionPanel>
+                                </AccordionItem>
+                            </Box>
+                        );
+                    })}
+                </Accordion>
+            </VStack>
+        </Box>
+    );
+}
+
+export default ExploreSidebar;
