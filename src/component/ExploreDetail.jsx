@@ -97,7 +97,7 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                     inset={0}
                     bgGradient="linear(to-t, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%)"
                 />
-                
+
                 <Flex
                     position="relative"
                     zIndex={2}

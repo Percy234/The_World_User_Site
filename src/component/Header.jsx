@@ -1,13 +1,12 @@
 import { 
     Box,
     HStack, 
-    Flex, Image,
+    Flex,
+    Image,
     Heading, 
-    Spacer, 
-    Link, 
-    Button 
+    Link 
 } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { useRef } from "react";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -17,56 +16,85 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function Header() {
     const header = useRef();
+    const location = useLocation();
 
     useGSAP(() => {
-        const tl = gsap.fromTo(
-            header.current,
-            { y: -100, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.4,
-                ease: "power2.out",
-                paused: true,
+        let isVisible = true;
+
+        // Determine initial visibility based on scroll position
+        if (window.scrollY > 100) {
+            gsap.set(header.current, { y: -100, opacity: 0 });
+            isVisible = false;
+        } else {
+            gsap.set(header.current, { y: 0, opacity: 1 });
+            isVisible = true;
+        }
+
+        const showHeader = () => {
+            if (!isVisible) {
+                gsap.to(header.current, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.35,
+                    ease: "power2.out",
+                    overwrite: "auto"
+                });
+                isVisible = true;
             }
-        );
+        };
 
-        let isVisible = false;
+        const hideHeader = () => {
+            if (isVisible) {
+                gsap.to(header.current, {
+                    y: -100,
+                    opacity: 0,
+                    duration: 0.35,
+                    ease: "power2.in",
+                    overwrite: "auto"
+                });
+                isVisible = false;
+            }
+        };
 
-        ScrollTrigger.create({
-            start: 100,
+        const trigger = ScrollTrigger.create({
+            start: 0,
             end: "max",
             onUpdate: (self) => {
-                if (self.direction === -1 && !isVisible) {
-                    tl.play();
-                    isVisible = true;
-                }
+                const currentScroll = self.scroll();
 
-                if (self.direction === 1 && isVisible) {
-                    tl.reverse();
-                    isVisible = false;
+                // Always show header at top of page
+                if (currentScroll <= 50) {
+                    showHeader();
+                } else if (self.direction === 1 && currentScroll > 100) {
+                    // Scrolling DOWN past 100px -> hide header
+                    hideHeader();
+                } else if (self.direction === -1) {
+                    // Scrolling UP -> show header
+                    showHeader();
                 }
             }
         });
-    }, { scope: header })
+
+        return () => {
+            trigger.kill();
+        };
+    }, { scope: header, dependencies: [location.pathname] });
     
-    return(
+    return (
         <Box 
-        ref={header}
-        position="fixed"
-        top="0"
-        left="0"
-        width="100%"
-        bg="white"
-        backdropBlur={10}
-        px={6}
-        py={2}
-        boxShadow="md"
-        zIndex="1000"
+            ref={header}
+            position="fixed"
+            top="0"
+            left="0"
+            width="100%"
+            bg="white"
+            px={6}
+            py={2}
+            boxShadow="md"
+            zIndex="1000"
         >
-            <Flex 
-            align="center">
-                {/* Phần Logo của web */}
+            <Flex align="center">
+                {/* Logo */}
                 <Link 
                     as={RouterLink} 
                     to="/" 
@@ -84,15 +112,17 @@ function Header() {
                     </HStack>
                 </Link>
 
-                {/* Phần navbar */}
+                {/* Navigation links */}
                 <HStack 
-                ml={10}
-                display={"flex"}
-                items="center"
-                spacing={6}>
+                    ml={10}
+                    display="flex"
+                    alignItems="center"
+                    spacing={6}
+                >
                     <Link 
                         as={RouterLink} 
-                        to="/" fontSize="lg" 
+                        to="/" 
+                        fontSize="lg" 
                         fontWeight="semibold"
                         _hover={{ textDecoration: "none", color: "black" }}
                     >
@@ -100,7 +130,8 @@ function Header() {
                     </Link>
                     <Link 
                         as={RouterLink} 
-                        to="/explore" fontSize="lg" 
+                        to="/explore" 
+                        fontSize="lg" 
                         fontWeight="semibold"
                         _hover={{ textDecoration: "none", color: "black" }}
                     >
@@ -109,7 +140,7 @@ function Header() {
                 </HStack>
             </Flex>
         </Box>
-    )
+    );
 }
 
 export default Header;
