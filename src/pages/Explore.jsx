@@ -132,7 +132,7 @@ function Explore() {
             {/* Mobile / Tablet Left Hamburger Button */}
             <IconButton
                 ref={hamburgerBtnRef}
-                icon={<HamburgerIcon boxSize="20px" color="black" />}
+                icon={<HamburgerIcon boxSize="20px" />}
                 aria-label="Open Taxonomy Menu"
                 display={{ base: "inline-flex", lg: "none" }}
                 position="fixed"
@@ -144,15 +144,15 @@ function Explore() {
                 bg="white"
                 color="black"
                 boxShadow="none"
-                _hover={{ bg: "gray.100" }}
-                _active={{ bg: "gray.200" }}
+                _hover={{ bg: "green.500", color: "white" }}
+                _active={{ bg: "green.600" }}
                 onClick={onLeftOpen}
             />
 
             {/* Right Sidebar Toggle Button - Always visible on both mobile and desktop */}
             <IconButton
                 ref={rightBtnRef}
-                icon={isDesktop && isRightOpen ? <ChevronRightIcon boxSize="24px" color="black" /> : <ChevronLeftIcon boxSize="24px" color="black" />}
+                icon={isDesktop && isRightOpen ? <ChevronRightIcon boxSize="24px" /> : <ChevronLeftIcon boxSize="24px" />}
                 aria-label="Toggle Right Sidebar"
                 display="inline-flex"
                 position="fixed"
@@ -164,9 +164,9 @@ function Explore() {
                 bg="white"
                 color="black"
                 boxShadow="none"
-                transition="right 0.45s cubic-bezier(0.25, 1, 0.5, 1)"
-                _hover={{ bg: "gray.100" }}
-                _active={{ bg: "gray.200" }}
+                transition="right 0.45s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, color 0.2s ease"
+                _hover={{ bg: "green.500", color: "white" }}
+                _active={{ bg: "green.600" }}
                 onClick={handleRightBtnClick}
             />
 
@@ -243,18 +243,22 @@ function Explore() {
                         />
                     )}
 
-                    {/* Content overlay containing Avatar Image */}
+                    {/* Content overlay containing Avatar Image - Shifted further down and away from right margin */}
                     <Box
                         position="relative"
                         zIndex={2}
                         p={{ base: 4, lg: 6 }}
-                        pt={{ base: backgroundUrl ? "116px" : 14, lg: backgroundUrl ? "136px" : 6 }}
+                        pt={{ base: backgroundUrl ? "120px" : 24, md: backgroundUrl ? "270px" : 20, lg: backgroundUrl ? "260px" : 16, xl: backgroundUrl ? "240px" : 16 }}
+                        pr={{ base: 6, md: "120px", lg: "200px" }}
+                        display="flex"
+                        justifyContent="flex-end"
                     >
                         {thumbnailUrl && (
                             <Image
                                 src={thumbnailUrl}
                                 alt={selectedItem?.normal_name || ''}
-                                boxSize={{ base: "180px", sm: "220px", md: "240px" }}
+                                boxSize={{ base: "110px", sm: "150px", md: "260px", lg: "280px", xl: "320px" }}
+                                maxW="100%"
                                 aspectRatio="1"
                                 objectFit="cover"
                                 borderRadius="8px"

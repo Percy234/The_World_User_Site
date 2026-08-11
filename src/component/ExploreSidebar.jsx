@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
     Box,
     VStack,
@@ -47,18 +47,16 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
         }
     };
 
-    const handleAccordionChange = (expandedIndexes) => {
-        const indexes = Array.isArray(expandedIndexes) ? expandedIndexes : [expandedIndexes];
-        setExpandedIndex(indexes);
+    const handleAccordionChange = (expandedIndex) => {
+        setExpandedIndex(expandedIndex);
 
-        indexes.forEach((idx) => {
-            if (idx !== undefined && idx !== null && idx >= 0) {
-                const level = TAXONOMY_LEVELS[idx];
-                if (level && !loadedData[level.key] && !loadingState[level.key]) {
-                    loadLevelData(level.key);
-                }
+        const idx = typeof expandedIndex === 'number' ? expandedIndex : null;
+        if (idx !== null && idx >= 0) {
+            const level = TAXONOMY_LEVELS[idx];
+            if (level && !loadedData[level.key] && !loadingState[level.key]) {
+                loadLevelData(level.key);
             }
-        });
+        }
     };
 
     const handleItemClick = (item, level) => {
@@ -151,7 +149,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
 
                 {/* Accordion List */}
                 <Accordion
-                    allowMultiple
+                    allowToggle
                     index={expandedIndex}
                     onChange={handleAccordionChange}
                     border="none"
@@ -170,7 +168,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                 (item.science_name && item.science_name.toLowerCase().includes(filterQuery))
                         );
 
-                        const isExpanded = expandedIndex.includes(levelIdx);
+                        const isExpanded = expandedIndex === levelIdx;
 
                         return (
                             <Box key={level.key} position="relative" mb={3} ml="4px" w="calc(100% - 6px)">
@@ -259,14 +257,30 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                         </AccordionButton>
                                     </h2>
 
-                                    <AccordionPanel pb={3} px={3} pt={2} bg="white" borderRadius="0" borderTop="3px solid black">
-                                        {/* Loading State */}
+                                    <AccordionPanel
+                                        pb={3}
+                                        px={3}
+                                        pt={2}
+                                        bg="white"
+                                        borderRadius="0"
+                                        borderTop="3px solid black"
+                                        minH="50px"
+                                        maxH="340px"
+                                        overflowY="auto"
+                                        sx={{
+                                            '&::-webkit-scrollbar': {
+                                                width: '4px',
+                                            },
+                                            '&::-webkit-scrollbar-thumb': {
+                                                background: 'gray.300',
+                                            },
+                                        }}
+                                    >
+                                        {/* Loading State - 1 Item Height Skeleton */}
                                         {isLoading && (
-                                            <VStack py={2} spacing={2} align="stretch">
-                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
-                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
-                                                <Skeleton height="30px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
-                                            </VStack>
+                                            <Box py={1}>
+                                                <Skeleton height="34px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
+                                            </Box>
                                         )}
 
                                         {/* Error State */}
