@@ -4,6 +4,7 @@ import {
     Flex,
     Image,
     Text,
+    Heading,
     IconButton,
     Drawer,
     DrawerBody,
@@ -124,8 +125,22 @@ function Explore() {
         return `http://localhost:3000/${url}`;
     };
 
+    const getContrastTextColor = (hexColor) => {
+        if (!hexColor || hexColor === 'transparent') return 'black';
+        const color = hexColor.replace('#', '');
+        if (color.length !== 6) return 'black';
+        const r = parseInt(color.substring(0, 2), 16);
+        const g = parseInt(color.substring(2, 4), 16);
+        const b = parseInt(color.substring(4, 6), 16);
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 128 ? 'black' : 'white';
+    };
+
     const backgroundUrl = selectedItem?.background_url ? getImageUrl(selectedItem.background_url) : null;
     const thumbnailUrl = selectedItem?.thumbnail_url ? getImageUrl(selectedItem.thumbnail_url) : null;
+    const themeBg = selectedItem?.theme_color || selectedItem?.bg_color || "transparent";
+    const textColor = selectedItem?.text_color || getContrastTextColor(themeBg);
+    const subTextColor = textColor === 'white' ? 'gray.300' : 'gray.700';
 
     return (
         <Box bg="gray.50" minH="calc(100vh - 76px)" position="relative">
@@ -249,7 +264,7 @@ function Explore() {
                         zIndex={2}
                         p={{ base: 4, lg: 6 }}
                         pt={{ base: backgroundUrl ? "120px" : 24, md: backgroundUrl ? "270px" : 20, lg: backgroundUrl ? "260px" : 16, xl: backgroundUrl ? "240px" : 16 }}
-                        pr={{ base: 6, md: "120px", lg: "200px" }}
+                        pr={{ base: 10, md: "120px", lg: "140px", xl: "200px" }}
                         display="flex"
                         justifyContent="flex-end"
                     >
@@ -267,6 +282,45 @@ function Explore() {
                             />
                         )}
                     </Box>
+
+                    {/* Name Section - Science Name on Top, Normal Name Below with Dynamic Color */}
+                    {selectedItem && (selectedItem.normal_name || selectedItem.science_name) && (
+                        <Box
+                            position="relative"
+                            zIndex={2}
+                            pl={{ base: "54px", md: "70px" }}
+                            pr={{ base: 6, md: 10 }}
+                            py={2}
+                            mt={{ base: backgroundUrl ? "-40px" : "-10px", md: backgroundUrl ? "-60px" : "0px" }}
+                        >
+                            {/* Scientific Name (Tên khoa học) - On Top with Metallic Gold Color */}
+                            {selectedItem?.science_name && (
+                                <Text
+                                    fontSize={{ base: "md", sm: "lg", md: "xl" }}
+                                    fontStyle="italic"
+                                    fontWeight="600"
+                                    color="#C8AA6E"
+                                    mb={1}
+                                >
+                                    {selectedItem.science_name}
+                                </Text>
+                            )}
+
+                            {/* Normal Name (Tên thường gọi) - Below with Dynamic Contrast Color */}
+                            {selectedItem?.normal_name && (
+                                <Heading
+                                    as="h1"
+                                    fontSize={{ base: "2xl", sm: "3xl", md: "4xl", lg: "5xl" }}
+                                    fontWeight="900"
+                                    color={textColor}
+                                    letterSpacing="-0.5px"
+                                    transition="color 0.3s ease"
+                                >
+                                    {selectedItem.normal_name}
+                                </Heading>
+                            )}
+                        </Box>
+                    )}
                 </Box>
 
                 {/* Desktop Right Sidebar Column (Collapsible) */}
