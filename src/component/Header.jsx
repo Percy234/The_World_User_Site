@@ -83,7 +83,7 @@ function Header() {
     return (
         <Box 
             ref={header}
-            position="fixed"
+            position="sticky"
             top="0"
             left="0"
             width="100%"
