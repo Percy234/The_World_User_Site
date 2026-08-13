@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
     Box,
     VStack,
@@ -17,7 +17,8 @@ import {
     Flex,
     Skeleton,
     IconButton,
-    Divider
+    Divider,
+    Badge
 } from '@chakra-ui/react';
 import { SearchIcon, RepeatIcon, ChevronRightIcon, CloseIcon } from '@chakra-ui/icons';
 import { TAXONOMY_LEVELS, fetchTaxonomyList } from '../services/api';
@@ -46,6 +47,41 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
             setLoadingState((prev) => ({ ...prev, [key]: false }));
         }
     };
+
+    // Auto load unloaded taxonomy levels when user types in global search
+    useEffect(() => {
+        if (globalSearch.trim()) {
+            TAXONOMY_LEVELS.forEach((level) => {
+                if (!loadedData[level.key] && !loadingState[level.key]) {
+                    loadLevelData(level.key);
+                }
+            });
+        }
+    }, [globalSearch]);
+
+    // Real-time search results across all taxonomy levels
+    const searchResults = useMemo(() => {
+        if (!globalSearch.trim()) return [];
+        const query = globalSearch.toLowerCase().trim();
+        const results = [];
+
+        TAXONOMY_LEVELS.forEach((level) => {
+            const items = loadedData[level.key] || [];
+            items.forEach((item) => {
+                const matchesNormal = item.normal_name && item.normal_name.toLowerCase().includes(query);
+                const matchesScience = item.science_name && item.science_name.toLowerCase().includes(query);
+                if (matchesNormal || matchesScience) {
+                    results.push({
+                        ...item,
+                        _levelKey: level.key,
+                        _levelLabel: level.label
+                    });
+                }
+            });
+        });
+
+        return results;
+    }, [globalSearch, loadedData]);
 
     const handleAccordionChange = (expandedIndex) => {
         setExpandedIndex(expandedIndex);
@@ -143,6 +179,107 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                             </InputRightElement>
                         )}
                     </InputGroup>
+
+                    {/* Real-time Search Results Dropdown Popup Box */}
+                    {globalSearch.trim() !== '' && (
+                        <Box
+                            position="absolute"
+                            top="calc(100% + 6px)"
+                            left="0"
+                            right="0"
+                            zIndex={1500}
+                            bg="white"
+                            border="3px solid black"
+                            boxShadow="4px 4px 0px black"
+                            maxH="300px"
+                            overflowY="auto"
+                            p={2}
+                            sx={{
+                                '&::-webkit-scrollbar': {
+                                    width: '4px',
+                                },
+                                '&::-webkit-scrollbar-thumb': {
+                                    background: 'black',
+                                },
+                            }}
+                        >
+                            <Box px={2} py={1.5} borderBottom="2px solid black" mb={2.5}>
+                                <Text fontSize="10px" fontWeight="900" color="gray.900" letterSpacing="0.5px">
+                                    KẾT QUẢ TÌM KIẾM
+                                </Text>
+                            </Box>
+
+                            {searchResults.length > 0 ? (
+                                <VStack align="stretch" spacing={2.5} px={1} pb={1}>
+                                    {searchResults.map((item) => (
+                                        <Box key={`${item._levelKey}-${item._id}`} position="relative" ml="3px" w="calc(100% - 3px)">
+                                            {/* Black backing shadow */}
+                                            <Box
+                                                position="absolute"
+                                                top="3px"
+                                                left="-3px"
+                                                w="100%"
+                                                h="100%"
+                                                bg="black"
+                                                zIndex={1}
+                                            />
+                                            {/* Main floating card */}
+                                            <Box
+                                                position="relative"
+                                                zIndex={2}
+                                                bg="white"
+                                                border="2px solid black"
+                                                p={2}
+                                                cursor="pointer"
+                                                transition="transform 0.15s ease-in-out, background-color 0.15s ease-in-out, color 0.15s ease-in-out"
+                                                _hover={{
+                                                    bg: "green.500",
+                                                    color: "white",
+                                                    transform: "translate(-3px, 3px)"
+                                                }}
+                                                onClick={() => {
+                                                    handleItemClick(item, item._levelKey);
+                                                    setGlobalSearch('');
+                                                }}
+                                            >
+                                                <Flex justify="space-between" align="center">
+                                                    <Box flex="1" pr={2} minW="0">
+                                                        <Text fontSize="xs" fontWeight="bold" isTruncated>
+                                                            {item.normal_name || item.science_name}
+                                                        </Text>
+                                                        {item.science_name && item.normal_name && (
+                                                            <Text fontSize="10px" fontStyle="italic" opacity={0.85} isTruncated>
+                                                                {item.science_name}
+                                                            </Text>
+                                                        )}
+                                                    </Box>
+                                                    <Text
+                                                        fontSize="9px"
+                                                        fontWeight="bold"
+                                                        textTransform="uppercase"
+                                                        px={1.5}
+                                                        py={0.5}
+                                                        bg="black"
+                                                        color="white"
+                                                        borderRadius="0"
+                                                        flexShrink={0}
+                                                    >
+                                                        {item._levelLabel}
+                                                    </Text>
+                                                </Flex>
+                                            </Box>
+                                        </Box>
+                                    ))}
+                                </VStack>
+                            ) : (
+                                <Box p={4} textAlign="center">
+                                    <Text fontSize="xs" fontWeight="bold" color="gray.500">
+                                        Không tìm thấy kết quả phù hợp cho "{globalSearch}"
+                                    </Text>
+                                </Box>
+                            )}
+                        </Box>
+                    )}
                 </Box>
 
                 <Divider borderColor="gray.300" />
