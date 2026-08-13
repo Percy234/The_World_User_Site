@@ -18,68 +18,7 @@ function Header() {
     const header = useRef();
     const location = useLocation();
 
-    useGSAP(() => {
-        let isVisible = true;
-
-        // Determine initial visibility based on scroll position
-        if (window.scrollY > 100) {
-            gsap.set(header.current, { y: -100, opacity: 0 });
-            isVisible = false;
-        } else {
-            gsap.set(header.current, { y: 0, opacity: 1 });
-            isVisible = true;
-        }
-
-        const showHeader = () => {
-            if (!isVisible) {
-                gsap.to(header.current, {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.35,
-                    ease: "power2.out",
-                    overwrite: "auto"
-                });
-                isVisible = true;
-            }
-        };
-
-        const hideHeader = () => {
-            if (isVisible) {
-                gsap.to(header.current, {
-                    y: -100,
-                    opacity: 0,
-                    duration: 0.35,
-                    ease: "power2.in",
-                    overwrite: "auto"
-                });
-                isVisible = false;
-            }
-        };
-
-        const trigger = ScrollTrigger.create({
-            start: 0,
-            end: "max",
-            onUpdate: (self) => {
-                const currentScroll = self.scroll();
-
-                // Always show header at top of page
-                if (currentScroll <= 50) {
-                    showHeader();
-                } else if (self.direction === 1 && currentScroll > 100) {
-                    // Scrolling DOWN past 100px -> hide header
-                    hideHeader();
-                } else if (self.direction === -1) {
-                    // Scrolling UP -> show header
-                    showHeader();
-                }
-            }
-        });
-
-        return () => {
-            trigger.kill();
-        };
-    }, { scope: header, dependencies: [location.pathname] });
-    
+    // Header stays sticky at top="0" always visible
     return (
         <Box 
             ref={header}

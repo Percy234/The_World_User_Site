@@ -73,7 +73,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
         <Box
             w="100%"
             h="100%"
-            minH="calc(100vh - 85px)"
+            minH="100%"
             bg="white"
             borderRight="2px solid black"
             borderRadius="0"

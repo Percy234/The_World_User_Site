@@ -13,7 +13,8 @@ import {
     useDisclosure,
     useBreakpointValue,
     Grid,
-    GridItem
+    GridItem,
+    Stack
 } from "@chakra-ui/react";
 import { HamburgerIcon, ChevronLeftIcon, ChevronRightIcon } from "@chakra-ui/icons";
 import gsap from 'gsap';
@@ -34,83 +35,10 @@ function Explore() {
     const hamburgerBtnRef = useRef();
     const rightBtnRef = useRef();
 
-    useGSAP(() => {
-        let isVisible = true;
-
-        if (window.scrollY > 100) {
-            gsap.set(hamburgerBtnRef.current, { x: -100, opacity: 0 });
-            gsap.set(rightBtnRef.current, { x: 100, opacity: 0 });
-            isVisible = false;
-        } else {
-            gsap.set(hamburgerBtnRef.current, { x: 0, opacity: 1 });
-            gsap.set(rightBtnRef.current, { x: 0, opacity: 1 });
-            isVisible = true;
-        }
-
-        const showButtons = () => {
-            if (!isVisible) {
-                gsap.to(hamburgerBtnRef.current, {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.35,
-                    ease: "power2.out",
-                    overwrite: "auto"
-                });
-                gsap.to(rightBtnRef.current, {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.35,
-                    ease: "power2.out",
-                    overwrite: "auto"
-                });
-                isVisible = true;
-            }
-        };
-
-        const hideButtons = () => {
-            if (isVisible) {
-                gsap.to(hamburgerBtnRef.current, {
-                    x: -100,
-                    opacity: 0,
-                    duration: 0.35,
-                    ease: "power2.in",
-                    overwrite: "auto"
-                });
-                gsap.to(rightBtnRef.current, {
-                    x: 100,
-                    opacity: 0,
-                    duration: 0.35,
-                    ease: "power2.in",
-                    overwrite: "auto"
-                });
-                isVisible = false;
-            }
-        };
-
-        const trigger = ScrollTrigger.create({
-            start: 0,
-            end: "max",
-            onUpdate: (self) => {
-                const currentScroll = self.scroll();
-
-                if (currentScroll <= 50) {
-                    showButtons();
-                } else if (self.direction === 1 && currentScroll > 100) {
-                    hideButtons();
-                } else if (self.direction === -1) {
-                    showButtons();
-                }
-            }
-        });
-
-        return () => {
-            trigger.kill();
-        };
-    });
-
     const handleSelectItem = (item, level) => {
         setSelectedItem(item);
         onLeftClose(); // Automatically close mobile left drawer when an item is selected
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleRightBtnClick = () => {
@@ -222,6 +150,7 @@ function Explore() {
                     maxH="calc(100vh - 76px)"
                     overflowY="auto"
                     zIndex={800}
+                    transition="top 0.35s ease-in-out, max-height 0.35s ease-in-out"
                     sx={{
                         '&::-webkit-scrollbar': {
                             width: '4px',
@@ -454,6 +383,256 @@ function Explore() {
                                 </GridItem>
                             </Grid>
                         </Box>
+                    )}
+
+                    {/* Description Content Blocks (matching Review.jsx layout - Full Screen Frames) */}
+                    {selectedItem && selectedItem.description && selectedItem.description.length > 0 && (
+                        <Stack spacing={0} w="100%">
+                            {selectedItem.description.map((block, index) => {
+                                const blockBg = block.bg_color || "#FFFFFF";
+                                const blockTextColor = getContrastTextColor(blockBg);
+                                const blockImgUrl = getImageUrl(block.img_url);
+
+                                switch (block.block_type) {
+                                    case "standard": {
+                                        return (
+                                            <Box
+                                                key={block._id || index}
+                                                bg={blockBg}
+                                                minH="calc(100vh - 76px)"
+                                                display="flex"
+                                                flexDirection="column"
+                                                justifyContent="center"
+                                                alignItems="center"
+                                                px={{ base: 5, sm: 8, md: 12 }}
+                                                py={{ base: 6, md: 10 }}
+                                            >
+                                                <Box
+                                                    display="flex"
+                                                    flexDirection="column"
+                                                    alignItems="center"
+                                                    w="100%"
+                                                >
+                                                    {block.heading && (
+                                                        <Text
+                                                            fontSize={{ base: "xl", sm: "2xl", md: "3xl", lg: "4xl" }}
+                                                            fontWeight="800"
+                                                            color={blockTextColor}
+                                                            mb={{ base: 4, md: 6 }}
+                                                            textAlign="center"
+                                                        >
+                                                            {block.heading}
+                                                        </Text>
+                                                    )}
+                                                    <Text
+                                                        color={blockTextColor}
+                                                        fontSize={{ base: "md", sm: "lg", md: "xl" }}
+                                                        textAlign="center"
+                                                        whiteSpace="pre-wrap"
+                                                        wordBreak="break-word"
+                                                        w={{ base: "95%", md: "85%" }}
+                                                        mx="auto"
+                                                        lineHeight={{ base: "1.8", md: "2.0" }}
+                                                    >
+                                                        {block.content}
+                                                    </Text>
+                                                </Box>
+                                            </Box>
+                                        );
+                                    }
+                                    case "image_left": {
+                                        return (
+                                            <Box
+                                                key={block._id || index}
+                                                bg={blockBg}
+                                                minH="calc(100vh - 76px)"
+                                                display="flex"
+                                                flexDirection="column"
+                                                justifyContent="center"
+                                                px={{ base: 5, sm: 8, md: 12 }}
+                                                py={{ base: 6, md: 10 }}
+                                            >
+                                                <Box display="flex" flexDirection="column" w={{ base: "100%", md: "96%", lg: "92%" }} mx="auto">
+                                                    {block.heading && (
+                                                        <Text
+                                                            fontSize={{ base: "xl", sm: "2xl", md: "3xl", lg: "4xl" }}
+                                                            fontWeight="800"
+                                                            color={blockTextColor}
+                                                            mb={{ base: 4, md: 6 }}
+                                                        >
+                                                            {block.heading}
+                                                        </Text>
+                                                    )}
+                                                    <Grid
+                                                        templateColumns={{ base: "1fr", md: "repeat(14, 1fr)" }}
+                                                        gap={{ base: 5, md: 8, lg: 10 }}
+                                                        w="100%"
+                                                        alignItems="center"
+                                                    >
+                                                        <GridItem colSpan={{ base: 1, md: 8 }}>
+                                                            <Box w="100%" aspectRatio={16 / 9} overflow="hidden" borderRadius="xl" boxShadow="xl">
+                                                                {blockImgUrl ? (
+                                                                    <Image
+                                                                        src={blockImgUrl}
+                                                                        alt={block.heading || ""}
+                                                                        w="100%"
+                                                                        h="100%"
+                                                                        objectFit="cover"
+                                                                    />
+                                                                ) : (
+                                                                    <Box w="100%" h="100%" bg="gray.200" display="flex" justifyContent="center" alignItems="center" fontSize="md" color="gray.500">
+                                                                        Chưa có hình ảnh
+                                                                    </Box>
+                                                                )}
+                                                            </Box>
+                                                        </GridItem>
+                                                        <GridItem colSpan={{ base: 1, md: 6 }}>
+                                                            <Text
+                                                                color={blockTextColor}
+                                                                fontSize={{ base: "md", sm: "lg", md: "xl" }}
+                                                                whiteSpace="pre-wrap"
+                                                                wordBreak="break-word"
+                                                                lineHeight={{ base: "1.8", md: "2.0" }}
+                                                            >
+                                                                {block.content}
+                                                            </Text>
+                                                        </GridItem>
+                                                    </Grid>
+                                                </Box>
+                                            </Box>
+                                        );
+                                    }
+                                    case "image_right": {
+                                        return (
+                                            <Box
+                                                key={block._id || index}
+                                                bg={blockBg}
+                                                minH="calc(100vh - 76px)"
+                                                display="flex"
+                                                flexDirection="column"
+                                                justifyContent="center"
+                                                px={{ base: 5, sm: 8, md: 12 }}
+                                                py={{ base: 6, md: 10 }}
+                                            >
+                                                <Box display="flex" flexDirection="column" w={{ base: "100%", md: "96%", lg: "92%" }} mx="auto">
+                                                    {block.heading && (
+                                                        <Text
+                                                            fontSize={{ base: "xl", sm: "2xl", md: "3xl", lg: "4xl" }}
+                                                            fontWeight="800"
+                                                            color={blockTextColor}
+                                                            textAlign={{ base: "left", md: "right" }}
+                                                            mb={{ base: 4, md: 6 }}
+                                                        >
+                                                            {block.heading}
+                                                        </Text>
+                                                    )}
+                                                    <Grid
+                                                        templateColumns={{ base: "1fr", md: "repeat(14, 1fr)" }}
+                                                        gap={{ base: 5, md: 8, lg: 10 }}
+                                                        w="100%"
+                                                        alignItems="center"
+                                                    >
+                                                        <GridItem colSpan={{ base: 1, md: 6 }} order={{ base: 2, md: 1 }}>
+                                                            <Text
+                                                                color={blockTextColor}
+                                                                fontSize={{ base: "md", sm: "lg", md: "xl" }}
+                                                                whiteSpace="pre-wrap"
+                                                                wordBreak="break-word"
+                                                                lineHeight={{ base: "1.8", md: "2.0" }}
+                                                            >
+                                                                {block.content}
+                                                            </Text>
+                                                        </GridItem>
+                                                        <GridItem colSpan={{ base: 1, md: 8 }} order={{ base: 1, md: 2 }}>
+                                                            <Box w="100%" aspectRatio={16 / 9} overflow="hidden" borderRadius="xl" boxShadow="xl">
+                                                                {blockImgUrl ? (
+                                                                    <Image
+                                                                        src={blockImgUrl}
+                                                                        alt={block.heading || ""}
+                                                                        w="100%"
+                                                                        h="100%"
+                                                                        objectFit="cover"
+                                                                    />
+                                                                ) : (
+                                                                    <Box w="100%" h="100%" bg="gray.200" display="flex" justifyContent="center" alignItems="center" fontSize="md" color="gray.500">
+                                                                        Chưa có hình ảnh
+                                                                    </Box>
+                                                                )}
+                                                            </Box>
+                                                        </GridItem>
+                                                    </Grid>
+                                                </Box>
+                                            </Box>
+                                        );
+                                    }
+                                    case "image_top": {
+                                        const topBg = selectedItem.theme_color || selectedItem.bg_color || "#1f2852";
+                                        const topTextColor = getContrastTextColor(topBg);
+                                        return (
+                                            <Box
+                                                key={block._id || index}
+                                                bg={topBg}
+                                                minH="calc(100vh - 76px)"
+                                                display="flex"
+                                                flexDirection="column"
+                                                justifyContent="center"
+                                                px={{ base: 5, sm: 8, md: 12 }}
+                                                py={{ base: 6, md: 10 }}
+                                            >
+                                                <Box display="flex" flexDirection="column" w={{ base: "100%", md: "92%", lg: "85%" }} mx="auto">
+                                                    {block.heading && (
+                                                        <Text
+                                                            fontSize={{ base: "xl", sm: "2xl", md: "3xl", lg: "4xl" }}
+                                                            fontWeight="800"
+                                                            color={topTextColor}
+                                                            mb={{ base: 4, md: 6 }}
+                                                        >
+                                                            {block.heading}
+                                                        </Text>
+                                                    )}
+                                                    <Grid
+                                                        templateColumns="1fr"
+                                                        w="100%"
+                                                        gap={{ base: 5, md: 8 }}
+                                                    >
+                                                        <GridItem>
+                                                            <Box w="100%" aspectRatio={16 / 9} overflow="hidden" borderRadius="xl" boxShadow="xl">
+                                                                {blockImgUrl ? (
+                                                                    <Image
+                                                                        src={blockImgUrl}
+                                                                        alt={block.heading || ""}
+                                                                        w="100%"
+                                                                        h="100%"
+                                                                        objectFit="cover"
+                                                                    />
+                                                                ) : (
+                                                                    <Box w="100%" h="100%" bg="gray.200" display="flex" justifyContent="center" alignItems="center" fontSize="md" color="gray.500">
+                                                                        Chưa có hình ảnh
+                                                                    </Box>
+                                                                )}
+                                                            </Box>
+                                                        </GridItem>
+                                                        <GridItem>
+                                                            <Text
+                                                                color={topTextColor}
+                                                                fontSize={{ base: "md", sm: "lg", md: "xl" }}
+                                                                whiteSpace="pre-wrap"
+                                                                wordBreak="break-word"
+                                                                lineHeight={{ base: "1.8", md: "2.0" }}
+                                                            >
+                                                                {block.content}
+                                                            </Text>
+                                                        </GridItem>
+                                                    </Grid>
+                                                </Box>
+                                            </Box>
+                                        );
+                                    }
+                                    default:
+                                        return null;
+                                }
+                            })}
+                        </Stack>
                     )}
                 </Box>
 
