@@ -16,24 +16,7 @@ import {
     Icon
 } from '@chakra-ui/react';
 
-// Helper maps for enum codes
-const CELL_TYPES = {
-    P: { label: 'Nhân sơ (Prokaryotic)', color: 'orange' },
-    E: { label: 'Nhân thực (Eukaryotic)', color: 'green' },
-    B: { label: 'Nhân sơ & Nhân thực', color: 'purple' },
-};
-
-const NUTRITION_MODES = {
-    A: { label: 'Tự dưỡng (Autotroph)', color: 'teal' },
-    H: { label: 'Dị dưỡng (Heterotroph)', color: 'red' },
-    M: { label: 'Hỗn hợp (Mixotrophic)', color: 'cyan' },
-};
-
-const REPRODUCTION_TYPES = {
-    A: { label: 'Sinh sản vô tính', color: 'blue' },
-    S: { label: 'Sinh sản hữu tính', color: 'pink' },
-    B: { label: 'Vô tính & Hữu tính', color: 'purple' },
-};
+import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES } from '../services/api';
 
 function ExploreDetail({ selectedItem, taxonomyLevel }) {
     if (!selectedItem) {
@@ -66,9 +49,9 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
         );
     }
 
-    const cellInfo = CELL_TYPES[selectedItem.cell_type] || { label: selectedItem.cell_type, color: 'gray' };
-    const nutritionInfo = NUTRITION_MODES[selectedItem.nutrition_mode] || { label: selectedItem.nutrition_mode, color: 'gray' };
-    const reproductionInfo = REPRODUCTION_TYPES[selectedItem.reproduction_type] || { label: selectedItem.reproduction_type, color: 'gray' };
+    const cellLabel = CELL_TYPES[selectedItem.cell_type] || selectedItem.cell_type;
+    const nutritionLabel = NUTRITION_MODES[selectedItem.nutrition_mode] || selectedItem.nutrition_mode;
+    const reproductionLabel = REPRODUCTION_TYPES[selectedItem.reproduction_type] || selectedItem.reproduction_type;
 
     return (
         <Box
@@ -142,8 +125,8 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                             <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
                                 Kiểu Tế Bào
                             </Text>
-                            <Badge colorScheme={cellInfo.color} borderRadius="md" px={2} py={0.5} fontSize="xs">
-                                {cellInfo.label}
+                            <Badge colorScheme="green" borderRadius="md" px={2} py={0.5} fontSize="xs">
+                                {cellLabel}
                             </Badge>
                         </CardBody>
                     </Card>
@@ -153,8 +136,8 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                             <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
                                 Dinh Dưỡng
                             </Text>
-                            <Badge colorScheme={nutritionInfo.color} borderRadius="md" px={2} py={0.5} fontSize="xs">
-                                {nutritionInfo.label}
+                            <Badge colorScheme="teal" borderRadius="md" px={2} py={0.5} fontSize="xs">
+                                {nutritionLabel}
                             </Badge>
                         </CardBody>
                     </Card>
@@ -164,8 +147,8 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                             <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
                                 Hình Thức Sinh Sản
                             </Text>
-                            <Badge colorScheme={reproductionInfo.color} borderRadius="md" px={2} py={0.5} fontSize="xs">
-                                {reproductionInfo.label}
+                            <Badge colorScheme="purple" borderRadius="md" px={2} py={0.5} fontSize="xs">
+                                {reproductionLabel}
                             </Badge>
                         </CardBody>
                     </Card>

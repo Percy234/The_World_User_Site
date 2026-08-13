@@ -8,14 +8,32 @@ const api = axios.create({
 });
 
 export const TAXONOMY_LEVELS = [
-    { key: 'kingdoms', name: 'Giới', englishName: 'Kingdom', color: 'purple' },
-    { key: 'phylums', name: 'Ngành', englishName: 'Phylum', color: 'green' },
-    { key: 'classes', name: 'Lớp', englishName: 'Class', color: 'blue' },
-    { key: 'orders', name: 'Bộ', englishName: 'Order', color: 'orange' },
-    { key: 'families', name: 'Họ', englishName: 'Family', color: 'red' },
-    { key: 'genuses', name: 'Chi', englishName: 'Genus', color: 'teal' },
-    { key: 'species', name: 'Loài', englishName: 'Species', color: 'cyan' },
+    { key: 'kingdoms', name: 'Giới', englishName: 'Kingdom' },
+    { key: 'phylums', name: 'Ngành', englishName: 'Phylum' },
+    { key: 'classes', name: 'Lớp', englishName: 'Class' },
+    { key: 'orders', name: 'Bộ', englishName: 'Order' },
+    { key: 'families', name: 'Họ', englishName: 'Family' },
+    { key: 'genuses', name: 'Chi', englishName: 'Genus' },
+    { key: 'species', name: 'Loài', englishName: 'Species' },
 ];
+
+export const CELL_TYPES = {
+    P: 'Nhân sơ',
+    E: 'Nhân thực',
+    B: 'Cả hai',
+};
+
+export const NUTRITION_MODES = {
+    A: 'Tự dưỡng',
+    H: 'Dị dưỡng',
+    M: 'Hỗn hợp',
+};
+
+export const REPRODUCTION_TYPES = {
+    A: 'Vô tính',
+    S: 'Hữu tính',
+    B: 'Cả hai',
+};
 
 export const fetchTaxonomyList = async (endpoint) => {
     try {
