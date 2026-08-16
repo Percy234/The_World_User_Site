@@ -415,6 +415,16 @@ function ExploreDefaultHero() {
     const headingRef = useRef(null);
     const textRef = useRef(null);
     const showcaseRef = useRef(null);
+    const forestRef = useRef(null);
+    const forestImages = ['/images/backgrounds/rung2.jpg', '/images/backgrounds/rung1.jpg'];
+    const [forestImgIndex, setForestImgIndex] = useState(0);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setForestImgIndex((prev) => (prev + 1) % forestImages.length);
+        }, 10000);
+        return () => clearInterval(timer);
+    }, [forestImages.length]);
 
     const titleText = "Khám phá thế giới sinh vật";
 
@@ -530,6 +540,58 @@ function ExploreDefaultHero() {
             }
         );
     }, { scope: showcaseRef });
+
+    // Section 4: Scroll-triggered animations for Forest ecosystem
+    useGSAP(() => {
+        if (!forestRef.current) return;
+
+        // Forest Text entrance effect (Slide from right)
+        gsap.fromTo(
+            '.forest-text-item',
+            {
+                x: 60,
+                opacity: 0,
+                filter: 'blur(8px)',
+            },
+            {
+                x: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 1.6,
+                ease: 'power2.out',
+                stagger: 0.35,
+                scrollTrigger: {
+                    trigger: forestRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+            }
+        );
+
+        // Forest Main Image Entrance
+        gsap.fromTo(
+            '.forest-main-img',
+            {
+                scale: 0.85,
+                y: 50,
+                rotate: -1.5,
+                opacity: 0,
+            },
+            {
+                scale: 1,
+                y: 0,
+                rotate: 0,
+                opacity: 1,
+                duration: 1.8,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: forestRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+            }
+        );
+    }, { scope: forestRef });
 
     return (
         <Box w="100%">
@@ -709,6 +771,114 @@ function ExploreDefaultHero() {
                             willChange="transform, opacity"
                         />
                     </Box>
+                </Grid>
+            </Box>
+
+            {/* Section 3: Mars Desert Full-Width Landscape (Fixed Background / Parallax) */}
+            <Box
+                w="100%"
+                minH={{ base: "360px", sm: "450px", md: "550px", lg: "650px", xl: "750px" }}
+                h={{ base: "360px", sm: "460px", md: "560px", lg: "700px", xl: "800px" }}
+                position="relative"
+                overflow="hidden"
+                bg="#0B132B"
+                bgImage="url('/images/backgrounds/mars_desert.png')"
+                bgSize="cover"
+                bgPosition="center"
+                bgRepeat="no-repeat"
+                bgAttachment="fixed"
+            />
+
+            {/* Section 4: Forest Ecosystem Showcase (White Banner with rung2.jpg & rung1.jpg) */}
+            <Box
+                ref={forestRef}
+                w="100%"
+                bg="white"
+                py={{ base: 12, md: 16, lg: 24 }}
+                px={{ base: 6, sm: 8, md: 12, xl: 16 }}
+                position="relative"
+            >
+                <Grid
+                    templateColumns={{ base: "1fr", lg: "1fr 1.1fr" }}
+                    gap={{ base: 10, lg: 16 }}
+                    alignItems="center"
+                    maxW="1400px"
+                    mx="auto"
+                >
+                    {/* Left Column: Single Forest Image with 10s Crossfade */}
+                    <Box
+                        position="relative"
+                        w="100%"
+                        minH={{ base: "380px", sm: "460px", md: "540px", lg: "600px" }}
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="flex-start"
+                    >
+                        {/* Single Big Forest Image with 10s Crossfade */}
+                        <Box
+                            className="forest-main-img"
+                            position="relative"
+                            w={{ base: "100%", md: "92%", lg: "95%" }}
+                            aspectRatio={{ base: 4 / 4.5, md: 4 / 4.8, lg: 4 / 5 }}
+                            borderRadius={{ base: "16px", md: "24px" }}
+                            overflow="hidden"
+                            zIndex={1}
+                            opacity={0}
+                            bg="#1B2E1B"
+                            willChange="transform, opacity"
+                        >
+                            {forestImages.map((imgSrc, idx) => (
+                                <Box
+                                    key={imgSrc}
+                                    position="absolute"
+                                    inset={0}
+                                    bgImage={`url('${imgSrc}')`}
+                                    bgSize="cover"
+                                    bgPosition="center"
+                                    bgRepeat="no-repeat"
+                                    opacity={forestImgIndex === idx ? 1 : 0}
+                                    transition="opacity 1.4s ease-in-out"
+                                    willChange="opacity"
+                                />
+                            ))}
+                        </Box>
+                    </Box>
+
+                    {/* Right Column: Forest Typography & Educational Context */}
+                    <VStack align="flex-start" spacing={5}>
+                        <Heading
+                            as="h2"
+                            className="forest-text-item"
+                            fontSize={{ base: "2xl", sm: "3xl", md: "4xl", xl: "5xl" }}
+                            fontWeight="900"
+                            color="gray.900"
+                            lineHeight="1.2"
+                            letterSpacing="-0.5px"
+                            opacity={0}
+                        >
+                            Hệ sinh thái rừng và thảm thực vật
+                        </Heading>
+
+                        <Text
+                            className="forest-text-item"
+                            fontSize={{ base: "sm", md: "md", lg: "lg" }}
+                            color="gray.700"
+                            lineHeight="1.8"
+                            opacity={0}
+                        >
+                            Rừng là mái nhà nuôi dưỡng hơn 80% sự đa dạng sinh học trên cạn của Trái Đất. Từ những tầng tán lá cao vút hứng trọn ánh sáng mặt trời đến thảm thực vật tầng đáy ẩm ướt, mọi thành phần đều tham gia điều hòa chu trình khí hậu và dòng nước.
+                        </Text>
+
+                        <Text
+                            className="forest-text-item"
+                            fontSize={{ base: "sm", md: "md", lg: "lg" }}
+                            color="gray.700"
+                            lineHeight="1.8"
+                            opacity={0}
+                        >
+                            Việc bảo tồn các cánh rừng nguyên sinh không chỉ bảo vệ nguồn gen quý giá của muôn loài mà còn duy trì sự bền vững cho toàn bộ sinh quyển trước những biến đổi không ngừng của thiên nhiên.
+                        </Text>
+                    </VStack>
                 </Grid>
             </Box>
         </Box>
