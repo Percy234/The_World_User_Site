@@ -414,9 +414,11 @@ function ExploreDefaultHero() {
     const containerRef = useRef(null);
     const headingRef = useRef(null);
     const textRef = useRef(null);
+    const showcaseRef = useRef(null);
 
-    const titleText = "KHÁM PHÁ THẾ GIỚI SINH VẬT";
+    const titleText = "Khám phá thế giới sinh vật";
 
+    // Section 1: Hero entrance animation
     useGSAP(() => {
         const chars = headingRef.current?.querySelectorAll('.hero-char');
         if (!chars || chars.length === 0) return;
@@ -449,80 +451,265 @@ function ExploreDefaultHero() {
         );
     }, { scope: containerRef });
 
+    // Section 2: Scroll-triggered distinct entrance animations for text & images
+    useGSAP(() => {
+        if (!showcaseRef.current) return;
+
+        // 1. Text entrance effect: Slide-in with smooth blur-fade reveal (Làm chậm và êm hơn)
+        gsap.fromTo(
+            '.showcase-text-item',
+            {
+                x: -60,
+                opacity: 0,
+                filter: 'blur(8px)',
+            },
+            {
+                x: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 1.6,
+                ease: 'power2.out',
+                stagger: 0.35,
+                scrollTrigger: {
+                    trigger: showcaseRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+            }
+        );
+
+        // 2. Images entrance effect: 3D Scale & Staggered Pop-in (Làm chậm, mượt mà)
+        // Fox Image: Smooth scale-up zoom entrance
+        gsap.fromTo(
+            '.showcase-fox-img',
+            {
+                scale: 0.85,
+                y: 50,
+                rotate: 1.5,
+                opacity: 0,
+            },
+            {
+                scale: 1,
+                y: 0,
+                rotate: 0,
+                opacity: 1,
+                duration: 1.8,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: showcaseRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+            }
+        );
+
+        // Bear Image: Overlapping bounce & back-ease pop-in (Chậm và uyển chuyển)
+        gsap.fromTo(
+            '.showcase-bear-img',
+            {
+                scale: 0.65,
+                x: -35,
+                y: 50,
+                rotate: -3,
+                opacity: 0,
+            },
+            {
+                scale: 1,
+                x: 0,
+                y: 0,
+                rotate: 0,
+                opacity: 1,
+                duration: 1.6,
+                delay: 0.45,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: showcaseRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+            }
+        );
+    }, { scope: showcaseRef });
+
     return (
-        <Box
-            ref={containerRef}
-            position="relative"
-            w="100%"
-            minH="calc(100vh - 76px)"
-            h="calc(100vh - 76px)"
-            overflow="hidden"
-            display="flex"
-            flexDirection="column"
-            justifyContent="flex-end"
-            p={{ base: 6, sm: 8, md: 12, xl: 16 }}
-            bg="#2A241F"
-            bgImage="url('/images/backgrounds/explore.jpg')"
-            bgSize="cover"
-            bgPosition="center"
-            bgRepeat="no-repeat"
-        >
-            {/* Gentle Dark Overlay */}
+        <Box w="100%">
+            {/* Section 1: Fullscreen Hero */}
             <Box
-                position="absolute"
-                inset={0}
-                bg="blackAlpha.200"
-                zIndex={1}
-            />
-
-            {/* Content Container */}
-            <Box
+                ref={containerRef}
                 position="relative"
-                zIndex={2}
-                maxW={{ base: "100%", md: "850px", xl: "1000px" }}
+                w="100%"
+                minH="calc(100vh - 76px)"
+                h="calc(100vh - 76px)"
+                overflow="hidden"
+                display="flex"
+                flexDirection="column"
+                justifyContent="flex-end"
+                p={{ base: 6, sm: 8, md: 12, xl: 16 }}
+                bg="#2A241F"
+                bgImage="url('/images/backgrounds/explore.jpg')"
+                bgSize="cover"
+                bgPosition="center"
+                bgRepeat="no-repeat"
             >
-                {/* Main Heading (Split Characters Alternating From Top & Bottom) */}
-                <Heading
-                    ref={headingRef}
-                    as="h1"
-                    fontSize={{ base: "2xl", sm: "3xl", md: "5xl", lg: "6xl" }}
-                    fontWeight="900"
-                    color="white"
-                    lineHeight="1.15"
-                    letterSpacing="-0.5px"
-                    mb={{ base: 2, md: 3 }}
-                    textShadow="0 2px 12px rgba(0,0,0,0.85)"
-                >
-                    {titleText.split(' ').map((word, wIdx) => (
-                        <Box as="span" key={wIdx} display="inline-block" whiteSpace="nowrap" mr="0.28em">
-                            {word.split('').map((char, cIdx) => (
-                                <Box
-                                    as="span"
-                                    key={cIdx}
-                                    className="hero-char"
-                                    display="inline-block"
-                                    opacity={0}
-                                >
-                                    {char}
-                                </Box>
-                            ))}
-                        </Box>
-                    ))}
-                </Heading>
+                {/* Gentle Dark Overlay */}
+                <Box
+                    position="absolute"
+                    inset={0}
+                    bg="blackAlpha.200"
+                    zIndex={1}
+                />
 
-                {/* Subtitle / Description (appears right after via GSAP) */}
-                <Text
-                    ref={textRef}
-                    fontSize={{ base: "xs", sm: "sm", md: "md", lg: "lg" }}
-                    color="white"
-                    maxW="720px"
-                    lineHeight="1.6"
-                    fontWeight="600"
-                    textShadow="0 2px 10px rgba(0,0,0,0.85)"
-                    opacity={0}
+                {/* Content Container */}
+                <Box
+                    position="relative"
+                    zIndex={2}
+                    maxW={{ base: "100%", md: "850px", xl: "1000px" }}
                 >
-                    Tra cứu và nghiên cứu cây phả hệ sinh học từ các Giới, Ngành, Lớp, Bộ, Họ, Chi cho đến từng Loài sinh vật trên Trái Đất.
-                </Text>
+                    {/* Main Heading (Split Characters Alternating From Top & Bottom) */}
+                    <Heading
+                        ref={headingRef}
+                        as="h1"
+                        fontSize={{ base: "2xl", sm: "3xl", md: "5xl", lg: "6xl" }}
+                        fontWeight="900"
+                        color="white"
+                        lineHeight="1.15"
+                        letterSpacing="-0.5px"
+                        mb={{ base: 2, md: 3 }}
+                        textShadow="0 2px 12px rgba(0,0,0,0.85)"
+                    >
+                        {titleText.split(' ').map((word, wIdx) => (
+                            <Box as="span" key={wIdx} display="inline-block" whiteSpace="nowrap" mr="0.28em">
+                                {word.split('').map((char, cIdx) => (
+                                    <Box
+                                        as="span"
+                                        key={cIdx}
+                                        className="hero-char"
+                                        display="inline-block"
+                                        opacity={0}
+                                    >
+                                        {char}
+                                    </Box>
+                                ))}
+                            </Box>
+                        ))}
+                    </Heading>
+
+                    {/* Subtitle / Description (appears right after via GSAP) */}
+                    <Text
+                        ref={textRef}
+                        fontSize={{ base: "xs", sm: "sm", md: "md", lg: "lg" }}
+                        color="white"
+                        maxW="720px"
+                        lineHeight="1.6"
+                        fontWeight="600"
+                        textShadow="0 2px 10px rgba(0,0,0,0.85)"
+                        opacity={0}
+                    >
+                        Tra cứu và nghiên cứu cây phả hệ sinh học từ các Giới, Ngành, Lớp, Bộ, Họ, Chi cho đến từng Loài sinh vật trên Trái Đất.
+                    </Text>
+                </Box>
+            </Box>
+
+            {/* Section 2: Wildlife Adaptation Showcase (Fox & Polar Bear) */}
+            <Box
+                ref={showcaseRef}
+                w="100%"
+                bg="white"
+                py={{ base: 12, md: 16, lg: 24 }}
+                px={{ base: 6, sm: 8, md: 12, xl: 16 }}
+                position="relative"
+            >
+                <Grid
+                    templateColumns={{ base: "1fr", lg: "1.1fr 1fr" }}
+                    gap={{ base: 10, lg: 16 }}
+                    alignItems="center"
+                    maxW="1400px"
+                    mx="auto"
+                >
+                    {/* Left Column: Pure Title & Text Information */}
+                    <VStack align="flex-start" spacing={5}>
+                        <Heading
+                            as="h2"
+                            className="showcase-text-item"
+                            fontSize={{ base: "2xl", sm: "3xl", md: "4xl", xl: "5xl" }}
+                            fontWeight="900"
+                            color="gray.900"
+                            lineHeight="1.2"
+                            letterSpacing="-0.5px"
+                            opacity={0}
+                        >
+                            Sự thích nghi của động vật hoang dã
+                        </Heading>
+
+                        <Text
+                            className="showcase-text-item"
+                            fontSize={{ base: "sm", md: "md", lg: "lg" }}
+                            color="gray.700"
+                            lineHeight="1.8"
+                            opacity={0}
+                        >
+                            Trong môi trường tự nhiên khắc nghiệt, mỗi loài sinh vật đều tiến hóa những đặc điểm độc đáo để sinh tồn. Từ lớp lông kép dày dặn giữ nhiệt và thính giác siêu nhạy của loài Cáo đến lớp mỡ cách nhiệt dày cùng sức bền vượt trội của Gấu Bắc Cực.
+                        </Text>
+
+                        <Text
+                            className="showcase-text-item"
+                            fontSize={{ base: "sm", md: "md", lg: "lg" }}
+                            color="gray.700"
+                            lineHeight="1.8"
+                            opacity={0}
+                        >
+                            Việc nghiên cứu và tìm hiểu các mắt xích trong cây phả hệ sinh học giúp chúng ta hiểu rõ hơn về quá trình chọn lọc tự nhiên, mối liên kết giữa các loài và tầm quan trọng của việc bảo tồn đa dạng sinh thái toàn cầu.
+                        </Text>
+                    </VStack>
+
+                    {/* Right Column: Overlapping Images (Fox Big Right, Bear Overlapping Left) */}
+                    <Box
+                        position="relative"
+                        w="100%"
+                        minH={{ base: "380px", sm: "460px", md: "540px", lg: "600px" }}
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="flex-end"
+                    >
+                        {/* Big Fox Image (Phóng to, tăng chiều cao, bo góc, bgImage triệt tiêu giật/nháy) */}
+                        <Box
+                            className="showcase-fox-img"
+                            position="relative"
+                            w={{ base: "88%", sm: "86%", md: "84%", lg: "86%" }}
+                            aspectRatio={{ base: 4 / 4.5, md: 4 / 4.8, lg: 4 / 5 }}
+                            borderRadius={{ base: "16px", md: "24px" }}
+                            overflow="hidden"
+                            zIndex={1}
+                            opacity={0}
+                            bg="#2A241F"
+                            bgImage="url('/images/backgrounds/cao.jpg')"
+                            bgSize="cover"
+                            bgPosition="center"
+                            bgRepeat="no-repeat"
+                            willChange="transform, opacity"
+                        />
+
+                        {/* Bear Image (Hình vuông 1:1, bo góc, đè lên trên ảnh cáo, bgImage mượt mà) */}
+                        <Box
+                            className="showcase-bear-img"
+                            position="absolute"
+                            left={{ base: "-8px", sm: "0px", md: "5px", lg: "-10px", xl: "0px" }}
+                            bottom={{ base: "-35px", sm: "-25px", md: "-15px", lg: "-10px", xl: "-5px" }}
+                            w={{ base: "62%", sm: "60%", md: "56%", lg: "58%" }}
+                            aspectRatio={1 / 1}
+                            borderRadius={{ base: "16px", md: "24px" }}
+                            overflow="hidden"
+                            zIndex={2}
+                            opacity={0}
+                            bg="#2A241F"
+                            bgImage="url('/images/backgrounds/gaubc.jpg')"
+                            bgSize="cover"
+                            bgPosition="center"
+                            bgRepeat="no-repeat"
+                            willChange="transform, opacity"
+                        />
+                    </Box>
+                </Grid>
             </Box>
         </Box>
     );
@@ -627,8 +814,15 @@ function Explore() {
     }, [childItems, childSearch]);
 
     const handleSelectItem = (item, level) => {
-        setSelectedItem(item);
-        setSelectedLevel(level);
+        if (selectedItem && item && (selectedItem._id === item._id || selectedItem.id === item.id)) {
+            // Nhấn lại vào item đang chọn: Đóng detail và hiển thị trang default
+            setSelectedItem(null);
+            setSelectedLevel(null);
+            setIsRightOpen(false);
+        } else {
+            setSelectedItem(item);
+            setSelectedLevel(level);
+        }
         onLeftClose();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
