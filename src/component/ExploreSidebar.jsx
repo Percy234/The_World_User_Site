@@ -253,19 +253,6 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                             </Text>
                                                         )}
                                                     </Box>
-                                                    <Text
-                                                        fontSize="9px"
-                                                        fontWeight="bold"
-                                                        textTransform="uppercase"
-                                                        px={1.5}
-                                                        py={0.5}
-                                                        bg="black"
-                                                        color="white"
-                                                        borderRadius="0"
-                                                        flexShrink={0}
-                                                    >
-                                                        {item._levelLabel}
-                                                    </Text>
                                                 </Flex>
                                             </Box>
                                         </Box>
@@ -323,10 +310,10 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                 {/* Main floating card */}
                                 <AccordionItem
                                     sx={{
-                                        borderTopWidth: "4px !important",
-                                        borderBottomWidth: "4px !important",
-                                        borderLeftWidth: "4px !important",
-                                        borderRightWidth: "4px !important",
+                                        borderTopWidth: "3px !important",
+                                        borderBottomWidth: "3px !important",
+                                        borderLeftWidth: "3px !important",
+                                        borderRightWidth: "3px !important",
                                         borderStyle: "solid !important",
                                         borderColor: "black !important",
                                     }}
