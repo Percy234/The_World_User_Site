@@ -6,7 +6,8 @@ import {
     GridItem,
     Badge,
     Stat,
-    Image
+    Image,
+    useColorMode
 } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
 import { useRef } from "react";
@@ -17,6 +18,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function Home() {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     const container = useRef();
     const container_2 = useRef();
     const container_3 = useRef();
@@ -387,7 +391,8 @@ function Home() {
             <Box
                 ref={container_stats}
                 minH="100vh"
-                bg="white"
+                bg={isDark ? "#080d1a" : "white"}
+                color={isDark ? "white" : "gray.800"}
                 display="flex"
                 flexDirection="column"
                 justifyContent="center"
@@ -396,6 +401,7 @@ function Home() {
                 py={20}
                 px={{ base: 6, md: 16 }}
                 overflow="hidden"
+                transition="background-color 0.4s ease, color 0.2s ease"
             >
                 <Box maxW="1200px" w="100%">
                     {/* Block 1: Card Left, Info Right */}
@@ -420,7 +426,8 @@ function Home() {
                                 left="-6px"
                                 w="100%"
                                 h="100%"
-                                bg="black"
+                                bg={isDark ? "white" : "black"}
+                                border={isDark ? "1px solid rgba(74, 222, 128, 0.3)" : "none"}
                                 zIndex={1}
                             />
                             {/* Main white card with 6px border */}
@@ -429,27 +436,27 @@ function Home() {
                                 zIndex={2}
                                 w="100%"
                                 p={8}
-                                bg="white"
+                                bg={isDark ? "#0f172a" : "white"}
                                 border="6px solid"
-                                borderColor="green.500"
+                                borderColor={isDark ? "white" : "green.500"}
                                 borderRadius="none"
-                                transition="all 0.25s ease-in-out"
+                                transition="background-color 0.4s ease, border-color 0.2s ease, transform 0.25s ease-in-out"
                                 _groupHover={{
                                     transform: "translate(-6px, 6px)",
-                                    borderColor: "black",
+                                    borderColor: isDark ? "white" : "black",
                                 }}
                             >
                                 <Text
                                     ref={numRef1}
                                     fontSize={{ base: "4xl", md: "6xl" }}
                                     fontWeight="extrabold"
-                                    color="green.500"
+                                    color={isDark ? "green.400" : "green.500"}
                                     lineHeight="1"
                                     mb={2}
                                 >
                                     0 Triệu
                                 </Text>
-                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color={isDark ? "gray.100" : "gray.700"}>
                                     Loài Sinh Vật
                                 </Heading>
                             </Box>
@@ -467,7 +474,7 @@ function Home() {
                             }}
                             pl={{ md: 4 }}
                         >
-                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                            <Text fontSize={{ base: "lg", md: "xl" }} color={isDark ? "gray.200" : "gray.800"} fontWeight="medium" lineHeight="relaxed">
                                 Trái Đất là ngôi nhà đa dạng sinh học vô cùng phong phú với hơn 10 triệu loài sinh vật cùng sinh sống, tạo nên sự cân bằng kỳ diệu của hệ sinh thái toàn cầu.
                             </Text>
                         </Box>
@@ -496,7 +503,7 @@ function Home() {
                             pr={{ md: 4 }}
                             order={{ base: 2, md: 1 }}
                         >
-                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                            <Text fontSize={{ base: "lg", md: "xl" }} color={isDark ? "gray.200" : "gray.800"} fontWeight="medium" lineHeight="relaxed">
                                 Đại dương mênh mông bao phủ tới 71% bề mặt Trái Đất, điều hòa khí hậu toàn cầu và là chiếc nôi duy trì sự sống muôn loài.
                             </Text>
                         </Box>
@@ -514,7 +521,8 @@ function Home() {
                                 left="-6px"
                                 w="100%"
                                 h="100%"
-                                bg="black"
+                                bg={isDark ? "white" : "black"}
+                                border={isDark ? "1px solid rgba(74, 222, 128, 0.3)" : "none"}
                                 zIndex={1}
                             />
                             {/* Main white card with 6px border */}
@@ -523,27 +531,27 @@ function Home() {
                                 zIndex={2}
                                 w="100%"
                                 p={8}
-                                bg="white"
+                                bg={isDark ? "#0f172a" : "white"}
                                 border="6px solid"
-                                borderColor="green.500"
+                                borderColor={isDark ? "white" : "green.500"}
                                 borderRadius="none"
-                                transition="all 0.25s ease-in-out"
+                                transition="background-color 0.4s ease, border-color 0.2s ease, transform 0.25s ease-in-out"
                                 _groupHover={{
                                     transform: "translate(-6px, 6px)",
-                                    borderColor: "black",
+                                    borderColor: isDark ? "white" : "black",
                                 }}
                             >
                                 <Text
                                     ref={numRef2}
                                     fontSize={{ base: "4xl", md: "6xl" }}
                                     fontWeight="extrabold"
-                                    color="green.500"
+                                    color={isDark ? "green.400" : "green.500"}
                                     lineHeight="1"
                                     mb={2}
                                 >
                                     0%
                                 </Text>
-                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color={isDark ? "gray.100" : "gray.700"}>
                                     Diện Tích Bao Phủ Bởi Nước
                                 </Heading>
                             </Box>
@@ -571,7 +579,8 @@ function Home() {
                                 left="-6px"
                                 w="100%"
                                 h="100%"
-                                bg="black"
+                                bg={isDark ? "white" : "black"}
+                                border={isDark ? "1px solid rgba(74, 222, 128, 0.3)" : "none"}
                                 zIndex={1}
                             />
                             {/* Main white card with 6px border */}
@@ -580,27 +589,27 @@ function Home() {
                                 zIndex={2}
                                 w="100%"
                                 p={8}
-                                bg="white"
+                                bg={isDark ? "#0f172a" : "white"}
                                 border="6px solid"
-                                borderColor="green.500"
+                                borderColor={isDark ? "white" : "green.500"}
                                 borderRadius="none"
-                                transition="all 0.25s ease-in-out"
+                                transition="background-color 0.4s ease, border-color 0.2s ease, transform 0.25s ease-in-out"
                                 _groupHover={{
                                     transform: "translate(-6px, 6px)",
-                                    borderColor: "black",
+                                    borderColor: isDark ? "white" : "black",
                                 }}
                             >
                                 <Text
                                     ref={numRef3}
                                     fontSize={{ base: "4xl", md: "6xl" }}
                                     fontWeight="extrabold"
-                                    color="green.500"
+                                    color={isDark ? "green.400" : "green.500"}
                                     lineHeight="1"
                                     mb={2}
                                 >
                                     0 Tỷ
                                 </Text>
-                                <Heading fontSize={{ base: "xl", md: "2xl" }} color="gray.700">
+                                <Heading fontSize={{ base: "xl", md: "2xl" }} color={isDark ? "gray.100" : "gray.700"}>
                                     Năm Tuổi Lịch Sử
                                 </Heading>
                             </Box>
@@ -618,7 +627,7 @@ function Home() {
                             }}
                             pl={{ md: 4 }}
                         >
-                            <Text fontSize={{ base: "lg", md: "xl" }} color="gray.800" fontWeight="medium" lineHeight="relaxed">
+                            <Text fontSize={{ base: "lg", md: "xl" }} color={isDark ? "gray.200" : "gray.800"} fontWeight="medium" lineHeight="relaxed">
                                 Hơn 4.5 tỷ năm tiến hóa kiên cường và kiến tạo bão táp, Trái Đất đã và đang xây dựng môi trường tuyệt vời nuôi dưỡng mọi mầm sống.
                             </Text>
                         </Box>
@@ -630,11 +639,12 @@ function Home() {
             <Box
                 ref={container_2}
                 minH={"100vh"}
-                bg={"whiteAlpha.700"}
+                bg={isDark ? "blackAlpha.800" : "whiteAlpha.700"}
                 display={"flex"}
                 flexDirection={"column"}
                 justifyContent={"center"}
                 position={"relative"}
+                transition="background-color 0.4s ease"
             >
                 <Box
                     w={"500px"}
@@ -644,7 +654,8 @@ function Home() {
                     position={"absolute"}
                     top={10}
                     left={-40}
-                    bg={"green.200"}
+                    bg={isDark ? "green.900" : "green.200"}
+                    opacity={isDark ? 0.35 : 1}
                     zIndex={-1}
                 >
 
@@ -657,7 +668,8 @@ function Home() {
                     position={"absolute"}
                     bottom={5}
                     left={60}
-                    bg={"blue.200"}
+                    bg={isDark ? "blue.900" : "blue.200"}
+                    opacity={isDark ? 0.35 : 1}
                     zIndex={-1}
                 >
 
@@ -669,7 +681,7 @@ function Home() {
                             mb={6}
                             fontSize={"7xl"}
                             letterSpacing={4}
-                            color={"green.500"}
+                            color={isDark ? "green.400" : "green.500"}
                         >DNA</Heading>
                         <Box
                             w={"30%"}
@@ -684,7 +696,7 @@ function Home() {
                             className="dna-description"
                             fontSize={"xl"}
                             textAlign={"justify"}
-                            color={"gray.700"}
+                            color={isDark ? "gray.200" : "gray.700"}
                             fontWeight={"semibold"}
                         >Sự đa dạng di truyền học được góp phần từ một chuỗi xoắn nguyên bản mang tên DNA.
                             DNA quyết định mọi đặc điểm sinh học của sinh vật từ hình dáng bên ngoài đến các chức năng bên trong.
@@ -720,12 +732,17 @@ function Home() {
                 flexDirection={"column"}
                 justifyContent={"center"}
                 alignItems={"center"}
-                bgGradient={"linear(to-r, blue.400, white)"}
+                bg={isDark ? "#061f12" : "#14532d"}
+                transition="background-color 0.4s ease"
             >
                 <Heading
-                    fontSize={"6xl"}
-                    color={"white"}
-                    textShadow="2px 2px 4px rgba(0,0,0,0.5)"
+                    fontSize={{ base: "4xl", md: "6xl" }}
+                    color="white"
+                    textShadow={isDark 
+                        ? "0 4px 24px rgba(0,0,0,0.85), 0 0 35px rgba(74, 222, 128, 0.4)" 
+                        : "0 4px 16px rgba(0,0,0,0.6)"}
+                    textAlign="center"
+                    px={4}
                     mb={10}
                 >
                     Các giới sinh vật trên Trái Đất

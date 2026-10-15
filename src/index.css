@@ -4,3 +4,70 @@
     box-sizing: border-box;
     scrollbar-width: none;
 }
+
+/* ========================================================
+   GLOBAL DARK MODE STYLING & ADAPTIVE RULES
+   ======================================================== */
+
+.chakra-ui-dark,
+[data-theme="dark"],
+.chakra-ui-dark body,
+[data-theme="dark"] body {
+    background-color: #080d1a !important;
+    color: #e2e8f0 !important;
+}
+
+html, body, #root,
+header, footer, main, section, nav,
+h1, h2, h3, h4, h5, h6, p, span, a, label,
+[class*="css-"] {
+    transition: background-color 0.4s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+/* Dark mode inputs, selects, textareas */
+.chakra-ui-dark input,
+.chakra-ui-dark select,
+.chakra-ui-dark textarea {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.chakra-ui-dark input::placeholder,
+.chakra-ui-dark textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+.chakra-ui-dark input:focus,
+.chakra-ui-dark textarea:focus {
+    border-color: #4ade80 !important;
+    box-shadow: 0 0 0 1px #4ade80 !important;
+}
+
+/* Dark mode drawers, modals & popups */
+.chakra-ui-dark .chakra-modal__content,
+.chakra-ui-dark .chakra-drawer__content,
+.chakra-ui-dark .chakra-menu__menu-list {
+    background-color: #0d1527 !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Dark mode scrollbars */
+.chakra-ui-dark ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.chakra-ui-dark ::-webkit-scrollbar-track {
+    background: #080d1a;
+}
+
+.chakra-ui-dark ::-webkit-scrollbar-thumb {
+    background: #334155 !important;
+    border-radius: 4px;
+}
+
+.chakra-ui-dark ::-webkit-scrollbar-thumb:hover {
+    background: #475569 !important;
+}

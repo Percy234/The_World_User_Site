@@ -13,30 +13,35 @@ import {
     Flex,
     Tag,
     TagLabel,
-    Icon
+    Icon,
+    useColorMode
 } from '@chakra-ui/react';
 
 import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES, getImageUrl } from '../services/api';
 
 function ExploreDetail({ selectedItem, taxonomyLevel }) {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     if (!selectedItem) {
         return (
             <Box
                 w="100%"
-                bg="white"
+                bg={isDark ? "gray.800" : "white"}
                 borderRadius="2xl"
-                boxShadow="0 10px 30px rgba(0, 0, 0, 0.05)"
+                boxShadow={isDark ? "0 10px 30px rgba(0, 0, 0, 0.4)" : "0 10px 30px rgba(0, 0, 0, 0.05)"}
                 border="1px solid"
-                borderColor="gray.100"
+                borderColor={isDark ? "gray.700" : "gray.100"}
                 p={{ base: 8, md: 12 }}
                 textAlign="center"
+                transition="all 0.25s ease"
             >
                 <VStack spacing={4} maxW="500px" mx="auto">
                     <Text fontSize="6xl">🔬</Text>
-                    <Heading size="lg" color="gray.800">
+                    <Heading size="lg" color={isDark ? "white" : "gray.800"}>
                         Khám Phá Sinh Học
                     </Heading>
-                    <Text color="gray.500" fontSize="sm" lineHeight="1.6">
+                    <Text color={isDark ? "gray.400" : "gray.500"} fontSize="sm" lineHeight="1.6">
                         Vui lòng chọn một mục ở danh mục bên trái (Giới, Ngành, Lớp, Bộ, Họ, Chi, Loài) để xem thông tin chi tiết và dữ liệu khoa học phong phú.
                     </Text>
                     <HStack spacing={2} pt={3} flexWrap="wrap" justify="center">
@@ -56,12 +61,13 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
     return (
         <Box
             w="100%"
-            bg="white"
+            bg={isDark ? "gray.800" : "white"}
             borderRadius="2xl"
-            boxShadow="0 10px 30px rgba(0, 0, 0, 0.05)"
+            boxShadow={isDark ? "0 10px 30px rgba(0, 0, 0, 0.4)" : "0 10px 30px rgba(0, 0, 0, 0.05)"}
             border="1px solid"
-            borderColor="gray.100"
+            borderColor={isDark ? "gray.700" : "gray.100"}
             overflow="hidden"
+            transition="all 0.25s ease"
         >
             {/* Header Banner */}
             <Box
@@ -120,9 +126,9 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
             {/* Quick Stat Cards */}
             <Box p={{ base: 5, md: 8 }}>
                 <SimpleGrid columns={{ base: 1, sm: 3 }} spacing={4} mb={6}>
-                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor="gray.100" bg="gray.50">
+                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor={isDark ? "gray.600" : "gray.100"} bg={isDark ? "gray.700" : "gray.50"}>
                         <CardBody p={4}>
-                            <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
+                            <Text fontSize="xs" color={isDark ? "gray.300" : "gray.500"} fontWeight="bold" uppercase mb={1}>
                                 Kiểu Tế Bào
                             </Text>
                             <Badge colorScheme="green" borderRadius="md" px={2} py={0.5} fontSize="xs">
@@ -131,9 +137,9 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                         </CardBody>
                     </Card>
 
-                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor="gray.100" bg="gray.50">
+                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor={isDark ? "gray.600" : "gray.100"} bg={isDark ? "gray.700" : "gray.50"}>
                         <CardBody p={4}>
-                            <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
+                            <Text fontSize="xs" color={isDark ? "gray.300" : "gray.500"} fontWeight="bold" uppercase mb={1}>
                                 Dinh Dưỡng
                             </Text>
                             <Badge colorScheme="teal" borderRadius="md" px={2} py={0.5} fontSize="xs">
@@ -142,9 +148,9 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                         </CardBody>
                     </Card>
 
-                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor="gray.100" bg="gray.50">
+                    <Card variant="outline" borderRadius="xl" border="1px solid" borderColor={isDark ? "gray.600" : "gray.100"} bg={isDark ? "gray.700" : "gray.50"}>
                         <CardBody p={4}>
-                            <Text fontSize="xs" color="gray.500" fontWeight="bold" uppercase mb={1}>
+                            <Text fontSize="xs" color={isDark ? "gray.300" : "gray.500"} fontWeight="bold" uppercase mb={1}>
                                 Hình Thức Sinh Sản
                             </Text>
                             <Badge colorScheme="purple" borderRadius="md" px={2} py={0.5} fontSize="xs">
@@ -156,27 +162,27 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
 
                 {/* Additional Species Attributes if available */}
                 {(selectedItem.habitat?.length > 0 || selectedItem.distribution?.length > 0 || selectedItem.lifespan?.value) && (
-                    <Box mb={6} p={4} borderRadius="xl" bg="blue.50" border="1px solid" borderColor="blue.100">
-                        <Heading size="xs" color="blue.800" textTransform="uppercase" mb={3} letterSpacing="0.5px">
+                    <Box mb={6} p={4} borderRadius="xl" bg={isDark ? "blue.950" : "blue.50"} border="1px solid" borderColor={isDark ? "blue.800" : "blue.100"}>
+                        <Heading size="xs" color={isDark ? "blue.300" : "blue.800"} textTransform="uppercase" mb={3} letterSpacing="0.5px">
                             Đặc Điểm Sinh Học Bổ Sung
                         </Heading>
                         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3} fontSize="xs">
                             {selectedItem.habitat?.length > 0 && (
                                 <Box>
-                                    <Text color="gray.500" fontWeight="bold">Môi trường sống:</Text>
-                                    <Text color="gray.800">{selectedItem.habitat.join(', ')}</Text>
+                                    <Text color={isDark ? "gray.400" : "gray.500"} fontWeight="bold">Môi trường sống:</Text>
+                                    <Text color={isDark ? "gray.200" : "gray.800"}>{selectedItem.habitat.join(', ')}</Text>
                                 </Box>
                             )}
                             {selectedItem.distribution?.length > 0 && (
                                 <Box>
-                                    <Text color="gray.500" fontWeight="bold">Phân bố địa lý:</Text>
-                                    <Text color="gray.800">{selectedItem.distribution.join(', ')}</Text>
+                                    <Text color={isDark ? "gray.400" : "gray.500"} fontWeight="bold">Phân bố địa lý:</Text>
+                                    <Text color={isDark ? "gray.200" : "gray.800"}>{selectedItem.distribution.join(', ')}</Text>
                                 </Box>
                             )}
                             {selectedItem.lifespan?.value && (
                                 <Box>
-                                    <Text color="gray.500" fontWeight="bold">Tuổi thọ trung bình:</Text>
-                                    <Text color="gray.800">{selectedItem.lifespan.value} {selectedItem.lifespan.unit}</Text>
+                                    <Text color={isDark ? "gray.400" : "gray.500"} fontWeight="bold">Tuổi thọ trung bình:</Text>
+                                    <Text color={isDark ? "gray.200" : "gray.800"}>{selectedItem.lifespan.value} {selectedItem.lifespan.unit}</Text>
                                 </Box>
                             )}
                         </SimpleGrid>
@@ -186,13 +192,13 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                 {/* Description Blocks */}
                 {selectedItem.description && selectedItem.description.length > 0 ? (
                     <VStack align="stretch" spacing={6} pt={2}>
-                        <Heading size="md" color="gray.800" borderBottom="2px solid" borderColor="green.400" pb={2} w="fit-content">
+                        <Heading size="md" color={isDark ? "white" : "gray.800"} borderBottom="2px solid" borderColor="green.400" pb={2} w="fit-content">
                             Nội Dung Chi Tiết
                         </Heading>
                         {selectedItem.description.map((block, idx) => (
-                            <Box key={idx} p={4} borderRadius="xl" bg={block.bg_color || "gray.50"}>
+                            <Box key={idx} p={4} borderRadius="xl" bg={block.bg_color || (isDark ? "gray.700" : "gray.50")}>
                                 {block.heading && (
-                                    <Heading size="sm" color="gray.800" mb={2}>
+                                    <Heading size="sm" color={isDark ? "white" : "gray.800"} mb={2}>
                                         {block.heading}
                                     </Heading>
                                 )}
@@ -207,14 +213,14 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                                         mb={3}
                                     />
                                 )}
-                                <Text fontSize="sm" color="gray.700" lineHeight="1.7">
+                                <Text fontSize="sm" color={isDark ? "gray.200" : "gray.700"} lineHeight="1.7">
                                     {block.content}
                                 </Text>
                             </Box>
                         ))}
                     </VStack>
                 ) : (
-                    <Text fontSize="sm" color="gray.500" fontStyle="italic" pt={2}>
+                    <Text fontSize="sm" color={isDark ? "gray.400" : "gray.500"} fontStyle="italic" pt={2}>
                         Chưa có mô tả chi tiết cho sinh vật này.
                     </Text>
                 )}

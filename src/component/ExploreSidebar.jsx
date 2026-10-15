@@ -18,12 +18,16 @@ import {
     Skeleton,
     IconButton,
     Divider,
-    Badge
+    Badge,
+    useColorMode
 } from '@chakra-ui/react';
 import { SearchIcon, RepeatIcon, ChevronRightIcon, CloseIcon } from '@chakra-ui/icons';
 import { TAXONOMY_LEVELS, fetchTaxonomyList } from '../services/api';
 
 function ExploreSidebar({ selectedItem, onSelectItem }) {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     const [loadedData, setLoadedData] = useState({});
     const [loadingState, setLoadingState] = useState({});
     const [errorState, setErrorState] = useState({});
@@ -110,18 +114,20 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
             w="100%"
             h="100%"
             minH="100%"
-            bg="white"
-            borderRight="2px solid black"
+            bg={isDark ? "#0d1527" : "white"}
+            borderRight={isDark ? "2px solid white" : "2px solid black"}
             borderRadius="0"
             py={4}
             px={3}
             display="flex"
             flexDirection="column"
+            color={isDark ? "white" : "gray.900"}
+            transition="background-color 0.25s ease"
         >
             <VStack align="stretch" spacing={3}>
                 {/* Header */}
                 <Box pb={1}>
-                    <Heading size="xs" color="gray.900" fontWeight="900" textTransform="uppercase" letterSpacing="1px">
+                    <Heading size="xs" color={isDark ? "white" : "gray.900"} fontWeight="900" textTransform="uppercase" letterSpacing="1px">
                         Phân Loại Học
                     </Heading>
                 </Box>
@@ -134,7 +140,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                         left="-3px"
                         w="100%"
                         h="100%"
-                        bg="black"
+                        bg={isDark ? "white" : "black"}
                         zIndex={1}
                     />
                     <InputGroup
@@ -150,21 +156,22 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                         }}
                     >
                         <InputLeftElement pointerEvents="none" h="38px">
-                            <SearchIcon color="gray.600" boxSize="13px" />
+                            <SearchIcon color={isDark ? "gray.400" : "gray.600"} boxSize="13px" />
                         </InputLeftElement>
                         <Input
                             placeholder="Tìm kiếm nhanh..."
                             h="38px"
                             borderRadius="0"
-                            border="3px solid black"
+                            border={isDark ? "2px solid white" : "3px solid black"}
                             fontSize="xs"
                             fontWeight="bold"
-                            bg="white"
+                            bg={isDark ? "#1e293b" : "white"}
+                            color={isDark ? "white" : "black"}
                             value={globalSearch}
                             onChange={(e) => setGlobalSearch(e.target.value)}
-                            _placeholder={{ color: "gray.400", fontWeight: "normal" }}
-                            _hover={{ bg: "gray.50" }}
-                            _focus={{ bg: "white", borderColor: "black", boxShadow: "none" }}
+                            _placeholder={{ color: isDark ? "gray.500" : "gray.400", fontWeight: "normal" }}
+                            _hover={{ bg: isDark ? "#283852" : "gray.50" }}
+                            _focus={{ bg: isDark ? "#1e293b" : "white", borderColor: isDark ? "green.400" : "black", boxShadow: "none" }}
                         />
                         {globalSearch && (
                             <InputRightElement h="38px">
@@ -188,9 +195,9 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                             left="0"
                             right="0"
                             zIndex={1500}
-                            bg="white"
-                            border="3px solid black"
-                            boxShadow="4px 4px 0px black"
+                            bg={isDark ? "#141e33" : "white"}
+                            border={isDark ? "2px solid white" : "3px solid black"}
+                            boxShadow={isDark ? "4px 4px 0px white" : "4px 4px 0px black"}
                             maxH="300px"
                             overflowY="auto"
                             p={2}
@@ -199,12 +206,12 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                     width: '4px',
                                 },
                                 '&::-webkit-scrollbar-thumb': {
-                                    background: 'black',
+                                    background: isDark ? 'gray.600' : 'black',
                                 },
                             }}
                         >
-                            <Box px={2} py={1.5} borderBottom="2px solid black" mb={2.5}>
-                                <Text fontSize="10px" fontWeight="900" color="gray.900" letterSpacing="0.5px">
+                            <Box px={2} py={1.5} borderBottom={isDark ? "2px solid white" : "2px solid black"} mb={2.5}>
+                                <Text fontSize="10px" fontWeight="900" color={isDark ? "gray.200" : "gray.900"} letterSpacing="0.5px">
                                     KẾT QUẢ TÌM KIẾM
                                 </Text>
                             </Box>
@@ -220,15 +227,15 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                 left="-3px"
                                                 w="100%"
                                                 h="100%"
-                                                bg="black"
+                                                bg={isDark ? "white" : "black"}
                                                 zIndex={1}
                                             />
                                             {/* Main floating card */}
                                             <Box
                                                 position="relative"
                                                 zIndex={2}
-                                                bg="white"
-                                                border="2px solid black"
+                                                bg={isDark ? "#1e293b" : "white"}
+                                                border={isDark ? "2px solid white" : "2px solid black"}
                                                 p={2}
                                                 cursor="pointer"
                                                 transition="transform 0.15s ease-in-out, background-color 0.15s ease-in-out, color 0.15s ease-in-out"
@@ -244,11 +251,11 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                             >
                                                 <Flex justify="space-between" align="center">
                                                     <Box flex="1" pr={2} minW="0">
-                                                        <Text fontSize="xs" fontWeight="bold" isTruncated>
+                                                        <Text fontSize="xs" fontWeight="bold" isTruncated color={isDark ? "white" : "gray.900"}>
                                                             {item.normal_name || item.science_name}
                                                         </Text>
                                                         {item.science_name && item.normal_name && (
-                                                            <Text fontSize="10px" fontStyle="italic" opacity={0.85} isTruncated>
+                                                            <Text fontSize="10px" fontStyle="italic" opacity={0.85} isTruncated color={isDark ? "gray.400" : "gray.600"}>
                                                                 {item.science_name}
                                                             </Text>
                                                         )}
@@ -269,7 +276,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                     )}
                 </Box>
 
-                <Divider borderColor="gray.300" />
+                <Divider borderColor={isDark ? "whiteAlpha.200" : "gray.300"} />
 
                 {/* Accordion List */}
                 <Accordion
@@ -303,7 +310,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                     left="-4px"
                                     w="100%"
                                     h="100%"
-                                    bg="black"
+                                    bg={isDark ? "white" : "black"}
                                     zIndex={1}
                                 />
 
@@ -315,10 +322,10 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                         borderLeftWidth: "3px !important",
                                         borderRightWidth: "3px !important",
                                         borderStyle: "solid !important",
-                                        borderColor: "black !important",
+                                        borderColor: isDark ? "white !important" : "black !important",
                                     }}
                                     borderRadius="0"
-                                    bg={isExpanded ? "green.500" : "white"}
+                                    bg={isExpanded ? "green.500" : (isDark ? "#141e33" : "white")}
                                     position="relative"
                                     zIndex={2}
                                     transform={isExpanded ? "translate(-4px, 4px)" : "none"}
@@ -334,7 +341,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                             px={3}
                                             position="relative"
                                             overflow="hidden"
-                                            bg={isExpanded ? "green.500" : "white"}
+                                            bg={isExpanded ? "green.500" : (isDark ? "#141e33" : "white")}
                                             borderRadius="0"
                                             _before={{
                                                 content: '""',
@@ -359,7 +366,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                 <Text
                                                     fontWeight="800"
                                                     fontSize="xs"
-                                                    color={isExpanded ? "white" : "gray.900"}
+                                                    color={isExpanded ? "white" : (isDark ? "gray.100" : "gray.900")}
                                                     textTransform="uppercase"
                                                     letterSpacing="0.5px"
                                                     transition="color 0.2s ease"
@@ -370,7 +377,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                             </Flex>
 
                                             <ChevronRightIcon
-                                                color={isExpanded ? "white" : "black"}
+                                                color={isExpanded ? "white" : (isDark ? "gray.300" : "black")}
                                                 boxSize="18px"
                                                 transform={isExpanded ? "rotate(90deg)" : "none"}
                                                 transition="all 0.2s ease"
@@ -385,9 +392,9 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                         pb={3}
                                         px={3}
                                         pt={2}
-                                        bg="white"
+                                        bg={isDark ? "#10192e" : "white"}
                                         borderRadius="0"
-                                        borderTop="3px solid black"
+                                        borderTop={isDark ? "2px solid white" : "3px solid black"}
                                         minH="50px"
                                         maxH="340px"
                                         overflowY="auto"
@@ -396,21 +403,21 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                 width: '4px',
                                             },
                                             '&::-webkit-scrollbar-thumb': {
-                                                background: 'gray.300',
+                                                background: isDark ? 'gray.600' : 'gray.300',
                                             },
                                         }}
                                     >
                                         {/* Loading State - 1 Item Height Skeleton */}
                                         {isLoading && (
                                             <Box py={1}>
-                                                <Skeleton height="34px" borderRadius="0" startColor="gray.200" endColor="gray.400" />
+                                                <Skeleton height="34px" borderRadius="0" startColor={isDark ? "gray.700" : "gray.200"} endColor={isDark ? "gray.600" : "gray.400"} />
                                             </Box>
                                         )}
 
                                         {/* Error State */}
                                         {!isLoading && errorMsg && (
-                                            <VStack py={2} px={2} spacing={1.5} align="center" bg="red.50" border="1px solid red" borderRadius="0" my={1}>
-                                                <Text fontSize="10px" color="red.600" textAlign="center" fontWeight="bold">
+                                            <VStack py={2} px={2} spacing={1.5} align="center" bg={isDark ? "red.950" : "red.50"} border="1px solid red" borderRadius="0" my={1}>
+                                                <Text fontSize="10px" color={isDark ? "red.300" : "red.600"} textAlign="center" fontWeight="bold">
                                                     {errorMsg}
                                                 </Text>
                                                 <Button
@@ -437,7 +444,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                             left="-2px"
                                                             w="100%"
                                                             h="100%"
-                                                            bg="black"
+                                                            bg={isDark ? "white" : "black"}
                                                             zIndex={1}
                                                         />
                                                         <InputGroup
@@ -453,19 +460,21 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                             }}
                                                         >
                                                             <InputLeftElement pointerEvents="none">
-                                                                <SearchIcon color="gray.500" boxSize="10px" />
+                                                                <SearchIcon color={isDark ? "gray.400" : "gray.500"} boxSize="10px" />
                                                             </InputLeftElement>
                                                             <Input
                                                                 placeholder={`Lọc ${level.name.toLowerCase()}...`}
                                                                 borderRadius="0"
-                                                                bg="white"
-                                                                border="2px solid black"
+                                                                bg={isDark ? "#1e293b" : "white"}
+                                                                color={isDark ? "white" : "black"}
+                                                                border={isDark ? "2px solid white" : "2px solid black"}
                                                                 fontSize="10px"
                                                                 fontWeight="medium"
                                                                 value={searchTerms[level.key] || ''}
                                                                 onChange={(e) => handleSearchChange(level.key, e.target.value)}
-                                                                _hover={{ bg: "gray.50" }}
-                                                                _focus={{ bg: "white", borderColor: "black", boxShadow: "none" }}
+                                                                _placeholder={{ color: isDark ? "gray.500" : "gray.400" }}
+                                                                _hover={{ bg: isDark ? "#283852" : "gray.50" }}
+                                                                _focus={{ bg: isDark ? "#1e293b" : "white", borderColor: isDark ? "green.400" : "black", boxShadow: "none" }}
                                                             />
                                                         </InputGroup>
                                                     </Box>
@@ -508,7 +517,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                                         left="-3px"
                                                                         w="100%"
                                                                         h="100%"
-                                                                        bg="black"
+                                                                        bg={isDark ? "white" : "black"}
                                                                         zIndex={1}
                                                                     />
 
@@ -520,14 +529,14 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                                         borderRadius="0"
                                                                         cursor="pointer"
                                                                         overflow="hidden"
-                                                                        bg={isSelected ? "green.500" : "white"}
+                                                                        bg={isSelected ? "green.500" : (isDark ? "#17233d" : "white")}
                                                                         sx={{
                                                                             borderTopWidth: "3px !important",
                                                                             borderBottomWidth: "3px !important",
                                                                             borderLeftWidth: "3px !important",
                                                                             borderRightWidth: "3px !important",
                                                                             borderStyle: "solid !important",
-                                                                            borderColor: "black !important",
+                                                                            borderColor: isDark ? "white !important" : "black !important",
                                                                         }}
                                                                         transform={isSelected ? "translate(-3px, 3px)" : "none"}
                                                                         transition="all 0.15s ease-in-out"
@@ -556,7 +565,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                                             <Text
                                                                                 fontSize="xs"
                                                                                 fontWeight={isSelected ? "900" : "700"}
-                                                                                color={isSelected ? "white" : "gray.900"}
+                                                                                color={isSelected ? "white" : (isDark ? "white" : "gray.900")}
                                                                                 isTruncated
                                                                                 lineHeight="tight"
                                                                                 transition="color 0.2s ease"
@@ -567,7 +576,7 @@ function ExploreSidebar({ selectedItem, onSelectItem }) {
                                                                             {item.science_name && (
                                                                                 <Text
                                                                                     fontSize="9px"
-                                                                                    color={isSelected ? "white" : "gray.600"}
+                                                                                    color={isSelected ? "white" : (isDark ? "gray.400" : "gray.600")}
                                                                                     fontStyle="italic"
                                                                                     fontWeight="medium"
                                                                                     isTruncated

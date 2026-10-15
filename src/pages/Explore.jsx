@@ -23,7 +23,8 @@ import {
     InputRightElement,
     Skeleton,
     Button,
-    Divider
+    Divider,
+    useColorMode
 } from "@chakra-ui/react";
 import { HamburgerIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon, CloseIcon, RepeatIcon } from "@chakra-ui/icons";
 import gsap from 'gsap';
@@ -82,6 +83,9 @@ function RightSidebarContent({
     onSelectItem,
     onRetry,
 }) {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     if (!selectedItem) {
         return (
             <Box w="100%" h="100%" py={4} px={3} display="flex" flexDirection="column" alignItems="center" justifyContent="center" minH="200px">
@@ -97,17 +101,17 @@ function RightSidebarContent({
     const reproductionLabel = REPRODUCTION_TYPES[selectedItem.reproduction_type] || selectedItem.reproduction_type || '—';
 
     return (
-        <Box w="100%" py={4} px={3} display="flex" flexDirection="column">
+        <Box w="100%" py={4} px={3} display="flex" flexDirection="column" color={isDark ? "white" : "gray.900"}>
             <VStack align="stretch" spacing={3}>
 
                 {/* Header */}
                 <Box pb={3} textAlign="center">
-                    <Heading size="xs" color="gray.900" fontWeight="900" textTransform="uppercase" letterSpacing="1px">
+                    <Heading size="xs" color={isDark ? "white" : "gray.900"} fontWeight="900" textTransform="uppercase" letterSpacing="1px">
                         Thông Tin
                     </Heading>
                 </Box>
 
-                <Divider borderColor="gray.200" />
+                <Divider borderColor={isDark ? "whiteAlpha.200" : "gray.200"} />
 
                 {/* Selected item summary card */}
                 <Box py={1}>
@@ -229,11 +233,11 @@ function RightSidebarContent({
                                 <VStack align="stretch" spacing={2.5}>
                                     {filteredSiblings.filter(i => i._id !== selectedItem._id).map((item) => (
                                         <Box key={item._id} position="relative" mr="3px" w="calc(100% - 3px)" role="group">
-                                            <Box position="absolute" top="3px" right="-3px" w="100%" h="100%" bg="black" zIndex={1} />
+                                            <Box position="absolute" top="3px" right="-3px" w="100%" h="100%" bg={isDark ? "white" : "black"} zIndex={1} />
                                             <Box
                                                 position="relative" zIndex={2}
-                                                bg="white"
-                                                border="3px solid black" p={2}
+                                                bg={isDark ? "#17243e" : "white"}
+                                                border={isDark ? "2px solid white" : "3px solid black"} p={2}
                                                 cursor="pointer"
                                                 transition="transform 0.15s ease-in-out, background-color 0.15s ease-in-out"
                                                 _hover={{ bg: 'green.500', transform: 'translate(3px, 3px)' }}
@@ -241,7 +245,7 @@ function RightSidebarContent({
                                             >
                                                 <Text
                                                     fontSize="xs" fontWeight="bold"
-                                                    color="gray.900"
+                                                    color={isDark ? "white" : "gray.900"}
                                                     isTruncated lineHeight="tight"
                                                     transition="color 0.15s"
                                                     _groupHover={{ color: 'white' }}
@@ -251,7 +255,7 @@ function RightSidebarContent({
                                                 {item.science_name && item.normal_name && (
                                                     <Text
                                                         fontSize="9px" fontStyle="italic"
-                                                        color="gray.500"
+                                                        color={isDark ? "gray.400" : "gray.500"}
                                                         isTruncated transition="color 0.15s"
                                                         _groupHover={{ color: 'white' }}
                                                     >
@@ -357,12 +361,12 @@ function RightSidebarContent({
                                             {/* Shadow */}
                                             <Box
                                                 position="absolute" top="3px" right="-3px"
-                                                w="100%" h="100%" bg="black" zIndex={1}
+                                                w="100%" h="100%" bg={isDark ? "white" : "black"} zIndex={1}
                                             />
                                             {/* Card */}
                                             <Box
                                                 position="relative" zIndex={2}
-                                                bg="white" border="3px solid black" p={2}
+                                                bg={isDark ? "#17243e" : "white"} border={isDark ? "2px solid white" : "3px solid black"} p={2}
                                                 cursor="pointer"
                                                 transition="transform 0.15s ease-in-out, background-color 0.15s ease-in-out"
                                                 _hover={{ bg: 'green.500', transform: 'translate(3px, 3px)' }}
@@ -370,7 +374,7 @@ function RightSidebarContent({
                                             >
                                                 <Text
                                                     fontSize="xs" fontWeight="bold"
-                                                    color="gray.900" isTruncated lineHeight="tight"
+                                                    color={isDark ? "white" : "gray.900"} isTruncated lineHeight="tight"
                                                     transition="color 0.15s"
                                                     _groupHover={{ color: 'white' }}
                                                 >
@@ -379,7 +383,7 @@ function RightSidebarContent({
                                                 {item.science_name && item.normal_name && (
                                                     <Text
                                                         fontSize="9px" fontStyle="italic"
-                                                        color="gray.500" isTruncated
+                                                        color={isDark ? "gray.400" : "gray.500"} isTruncated
                                                         transition="color 0.15s"
                                                         _groupHover={{ color: 'white' }}
                                                     >
@@ -408,6 +412,9 @@ function RightSidebarContent({
 
 
 function ExploreDefaultHero() {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     const containerRef = useRef(null);
     const headingRef = useRef(null);
     const textRef = useRef(null);
@@ -657,10 +664,11 @@ function ExploreDefaultHero() {
             <Box
                 ref={showcaseRef}
                 w="100%"
-                bg="white"
+                bg={isDark ? "#080d1a" : "white"}
                 py={{ base: 12, md: 16, lg: 24 }}
                 px={{ base: 6, sm: 8, md: 12, xl: 16 }}
                 position="relative"
+                transition="background-color 0.25s ease"
             >
                 <Grid
                     templateColumns={{ base: "1fr", lg: "1.1fr 1fr" }}
@@ -675,7 +683,7 @@ function ExploreDefaultHero() {
                             className="showcase-text-item"
                             fontSize={{ base: "2xl", sm: "3xl", md: "4xl", xl: "5xl" }}
                             fontWeight="900"
-                            color="gray.900"
+                            color={isDark ? "white" : "gray.900"}
                             lineHeight="1.2"
                             letterSpacing="-0.5px"
                             opacity={0}
@@ -686,7 +694,7 @@ function ExploreDefaultHero() {
                         <Text
                             className="showcase-text-item"
                             fontSize={{ base: "sm", md: "md", lg: "lg" }}
-                            color="gray.700"
+                            color={isDark ? "gray.300" : "gray.700"}
                             lineHeight="1.8"
                             opacity={0}
                         >
@@ -696,7 +704,7 @@ function ExploreDefaultHero() {
                         <Text
                             className="showcase-text-item"
                             fontSize={{ base: "sm", md: "md", lg: "lg" }}
-                            color="gray.700"
+                            color={isDark ? "gray.300" : "gray.700"}
                             lineHeight="1.8"
                             opacity={0}
                         >
@@ -768,10 +776,11 @@ function ExploreDefaultHero() {
             <Box
                 ref={forestRef}
                 w="100%"
-                bg="white"
+                bg={isDark ? "#080d1a" : "white"}
                 py={{ base: 12, md: 16, lg: 24 }}
                 px={{ base: 6, sm: 8, md: 12, xl: 16 }}
                 position="relative"
+                transition="background-color 0.25s ease"
             >
                 <Grid
                     templateColumns={{ base: "1fr", lg: "1fr 1.1fr" }}
@@ -823,7 +832,7 @@ function ExploreDefaultHero() {
                             className="forest-text-item"
                             fontSize={{ base: "2xl", sm: "3xl", md: "4xl", xl: "5xl" }}
                             fontWeight="900"
-                            color="gray.900"
+                            color={isDark ? "white" : "gray.900"}
                             lineHeight="1.2"
                             letterSpacing="-0.5px"
                             opacity={0}
@@ -834,7 +843,7 @@ function ExploreDefaultHero() {
                         <Text
                             className="forest-text-item"
                             fontSize={{ base: "sm", md: "md", lg: "lg" }}
-                            color="gray.700"
+                            color={isDark ? "gray.300" : "gray.700"}
                             lineHeight="1.8"
                             opacity={0}
                         >
@@ -844,7 +853,7 @@ function ExploreDefaultHero() {
                         <Text
                             className="forest-text-item"
                             fontSize={{ base: "sm", md: "md", lg: "lg" }}
-                            color="gray.700"
+                            color={isDark ? "gray.300" : "gray.700"}
                             lineHeight="1.8"
                             opacity={0}
                         >
@@ -859,6 +868,9 @@ function ExploreDefaultHero() {
 
 
 function Explore() {
+    const { colorMode } = useColorMode();
+    const isDark = colorMode === "dark";
+
     const [selectedItem, setSelectedItem] = useState(null);
     const [selectedLevel, setSelectedLevel] = useState(null);
     const [isRightOpen, setIsRightOpen] = useState(false);
@@ -1013,7 +1025,7 @@ function Explore() {
     const subTextColor = textColor === 'white' ? 'gray.300' : 'gray.700';
 
     return (
-        <Box bg="gray.50" minH="calc(100vh - 76px)" position="relative">
+        <Box bg={isDark ? "#080d1a" : "gray.50"} minH="calc(100vh - 76px)" position="relative" transition="background-color 0.25s ease">
             {/* Mobile / Tablet Left Hamburger Button */}
             <IconButton
                 ref={hamburgerBtnRef}
@@ -1025,9 +1037,9 @@ function Explore() {
                 left="2"
                 zIndex={700}
                 borderRadius="0"
-                border="3px solid black"
-                bg="white"
-                color="black"
+                border={isDark ? "2px solid white" : "3px solid black"}
+                bg={isDark ? "gray.800" : "white"}
+                color={isDark ? "white" : "black"}
                 boxShadow="none"
                 _hover={{ bg: "green.500", color: "white" }}
                 _active={{ bg: "green.600" }}
@@ -1045,9 +1057,9 @@ function Explore() {
                 right={isDesktop && isRightOpen ? { lg: "180px", xl: "192px" } : "2"}
                 zIndex={900}
                 borderRadius="0"
-                border="3px solid black"
-                bg="white"
-                color="black"
+                border={isDark ? "2px solid white" : "3px solid black"}
+                bg={isDark ? "gray.800" : "white"}
+                color={isDark ? "white" : "black"}
                 boxShadow="none"
                 transition="right 0.45s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, color 0.2s ease"
                 _hover={{ bg: "green.500", color: "white" }}
@@ -1059,7 +1071,7 @@ function Explore() {
             {/* Mobile / Tablet Left Sidebar Drawer */}
             <Drawer placement="left" isOpen={isLeftOpen} onClose={onLeftClose} size="xs">
                 <DrawerOverlay />
-                <DrawerContent borderRight="3px solid black" borderRadius="0" zIndex={1400}>
+                <DrawerContent borderRight={isDark ? "3px solid white" : "3px solid black"} borderRadius="0" zIndex={1400}>
                     <DrawerBody p={0}>
                         <ExploreSidebar
                             selectedItem={selectedItem}
@@ -1072,7 +1084,7 @@ function Explore() {
             {/* Mobile / Tablet Right Sidebar Drawer */}
             <Drawer placement="right" isOpen={isRightDrawerOpen} onClose={onRightDrawerClose} size="xs">
                 <DrawerOverlay />
-                <DrawerContent borderLeft="3px solid black" borderRadius="0" zIndex={1400}>
+                <DrawerContent borderLeft={isDark ? "3px solid white" : "3px solid black"} borderRadius="0" zIndex={1400}>
                     <DrawerBody p={0}>
                         <RightSidebarContent
                             selectedItem={selectedItem}
@@ -1617,8 +1629,8 @@ function Explore() {
                     maxH="calc(100vh - 76px)"
                     overflowY="hidden"
                     zIndex={800}
-                    borderLeft={isRightOpen ? "2px solid black" : "none"}
-                    bg="white"
+                    borderLeft={isRightOpen ? (isDark ? "2px solid white" : "2px solid black") : "none"}
+                    bg={isDark ? "#0d1527" : "white"}
                     transition="all 0.45s cubic-bezier(0.25, 1, 0.5, 1)"
                     overflow="hidden"
                 >
