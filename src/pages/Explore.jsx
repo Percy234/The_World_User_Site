@@ -956,7 +956,14 @@ function Explore() {
     }, [childItems, childSearch]);
 
     const handleSelectItem = (item, level) => {
-        if (selectedItem && item && (selectedItem._id === item._id || selectedItem.id === item.id)) {
+        const isCurrentSelected = Boolean(
+            selectedItem && item && (
+                (selectedItem._id && item._id && selectedItem._id.toString() === item._id.toString()) ||
+                (selectedItem.id && item.id && selectedItem.id.toString() === item.id.toString())
+            )
+        );
+
+        if (isCurrentSelected) {
             setSelectedItem(null);
             setSelectedLevel(null);
             setIsRightOpen(false);
@@ -978,9 +985,14 @@ function Explore() {
 
     const getImageUrl = (url) => {
         if (!url) return null;
-        if (url.startsWith('http://') || url.startsWith('https://')) return url;
-        if (url.startsWith('/')) return `https://the-earth-server.onrender.com${url}`;
-        return `https://the-earth-server.onrender.com/${url}`;
+        if (typeof url !== 'string') return null;
+        let cleanUrl = url;
+        if (cleanUrl.includes('localhost:3000')) {
+            cleanUrl = cleanUrl.replace(/https?:\/\/localhost:3000\/?/g, '/');
+        }
+        if (cleanUrl.startsWith('https://')) return cleanUrl;
+        if (cleanUrl.startsWith('/')) return `https://the-earth-server.onrender.com${cleanUrl}`;
+        return `https://the-earth-server.onrender.com/${cleanUrl}`;
     };
 
     const getContrastTextColor = (hexColor) => {

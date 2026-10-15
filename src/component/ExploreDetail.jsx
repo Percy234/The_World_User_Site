@@ -16,7 +16,7 @@ import {
     Icon
 } from '@chakra-ui/react';
 
-import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES } from '../services/api';
+import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES, getImageUrl } from '../services/api';
 
 function ExploreDetail({ selectedItem, taxonomyLevel }) {
     if (!selectedItem) {
@@ -68,7 +68,7 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                 position="relative"
                 minH="220px"
                 bg={selectedItem.theme_color || "#1a365d"}
-                bgImage={selectedItem.background_url ? `url(${selectedItem.background_url})` : undefined}
+                bgImage={selectedItem.background_url ? `url(${getImageUrl(selectedItem.background_url)})` : undefined}
                 bgSize="cover"
                 bgPosition="center"
                 p={{ base: 6, md: 8 }}
@@ -91,7 +91,7 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                 >
                     {selectedItem.thumbnail_url && (
                         <Image
-                            src={selectedItem.thumbnail_url}
+                            src={getImageUrl(selectedItem.thumbnail_url)}
                             alt={selectedItem.normal_name}
                             boxSize="100px"
                             objectFit="cover"
@@ -198,7 +198,7 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                                 )}
                                 {block.img_url && (
                                     <Image
-                                        src={block.img_url}
+                                        src={getImageUrl(block.img_url)}
                                         alt={block.heading || "Hình ảnh sinh học"}
                                         borderRadius="lg"
                                         maxH="300px"

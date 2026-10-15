@@ -46,3 +46,15 @@ export const fetchTaxonomyList = async (endpoint) => {
 };
 
 export default api;
+
+export const getImageUrl = (url) => {
+    if (!url) return null;
+    if (typeof url !== 'string') return null;
+    let cleanUrl = url;
+    if (cleanUrl.includes('localhost:3000')) {
+        cleanUrl = cleanUrl.replace(/https?:\/\/localhost:3000\/?/g, '/');
+    }
+    if (cleanUrl.startsWith('https://')) return cleanUrl;
+    if (cleanUrl.startsWith('/')) return `https://the-earth-server.onrender.com${cleanUrl}`;
+    return `https://the-earth-server.onrender.com/${cleanUrl}`;
+};
