@@ -407,9 +407,6 @@ function RightSidebarContent({
 }
 
 
-// ────────────────────────────────────────────────────────────────────────────
-// Explore Default Fullscreen Hero Component (Shown when !selectedItem)
-// ────────────────────────────────────────────────────────────────────────────
 function ExploreDefaultHero() {
     const containerRef = useRef(null);
     const headingRef = useRef(null);
@@ -428,14 +425,12 @@ function ExploreDefaultHero() {
 
     const titleText = "Khám phá thế giới sinh vật";
 
-    // Section 1: Hero entrance animation
     useGSAP(() => {
         const chars = headingRef.current?.querySelectorAll('.hero-char');
         if (!chars || chars.length === 0) return;
 
         const tl = gsap.timeline({ delay: 0.2 });
 
-        // Alternating top and bottom character convergence (Horizontal Text Effect)
         tl.fromTo(
             chars,
             {
@@ -461,11 +456,9 @@ function ExploreDefaultHero() {
         );
     }, { scope: containerRef });
 
-    // Section 2: Scroll-triggered distinct entrance animations for text & images
     useGSAP(() => {
         if (!showcaseRef.current) return;
 
-        // 1. Text entrance effect: Slide-in with smooth blur-fade reveal (Làm chậm và êm hơn)
         gsap.fromTo(
             '.showcase-text-item',
             {
@@ -488,8 +481,6 @@ function ExploreDefaultHero() {
             }
         );
 
-        // 2. Images entrance effect: 3D Scale & Staggered Pop-in (Làm chậm, mượt mà)
-        // Fox Image: Smooth scale-up zoom entrance
         gsap.fromTo(
             '.showcase-fox-img',
             {
@@ -513,7 +504,6 @@ function ExploreDefaultHero() {
             }
         );
 
-        // Bear Image: Overlapping bounce & back-ease pop-in (Chậm và uyển chuyển)
         gsap.fromTo(
             '.showcase-bear-img',
             {
@@ -541,11 +531,9 @@ function ExploreDefaultHero() {
         );
     }, { scope: showcaseRef });
 
-    // Section 4: Scroll-triggered animations for Forest ecosystem
     useGSAP(() => {
         if (!forestRef.current) return;
 
-        // Forest Text entrance effect (Slide from right)
         gsap.fromTo(
             '.forest-text-item',
             {
@@ -568,7 +556,6 @@ function ExploreDefaultHero() {
             }
         );
 
-        // Forest Main Image Entrance
         gsap.fromTo(
             '.forest-main-img',
             {
@@ -595,7 +582,6 @@ function ExploreDefaultHero() {
 
     return (
         <Box w="100%">
-            {/* Section 1: Fullscreen Hero */}
             <Box
                 ref={containerRef}
                 position="relative"
@@ -613,7 +599,6 @@ function ExploreDefaultHero() {
                 bgPosition="center"
                 bgRepeat="no-repeat"
             >
-                {/* Gentle Dark Overlay */}
                 <Box
                     position="absolute"
                     inset={0}
@@ -621,13 +606,11 @@ function ExploreDefaultHero() {
                     zIndex={1}
                 />
 
-                {/* Content Container */}
                 <Box
                     position="relative"
                     zIndex={2}
                     maxW={{ base: "100%", md: "850px", xl: "1000px" }}
                 >
-                    {/* Main Heading (Split Characters Alternating From Top & Bottom) */}
                     <Heading
                         ref={headingRef}
                         as="h1"
@@ -656,7 +639,6 @@ function ExploreDefaultHero() {
                         ))}
                     </Heading>
 
-                    {/* Subtitle / Description (appears right after via GSAP) */}
                     <Text
                         ref={textRef}
                         fontSize={{ base: "xs", sm: "sm", md: "md", lg: "lg" }}
@@ -672,7 +654,6 @@ function ExploreDefaultHero() {
                 </Box>
             </Box>
 
-            {/* Section 2: Wildlife Adaptation Showcase (Fox & Polar Bear) */}
             <Box
                 ref={showcaseRef}
                 w="100%"
@@ -688,7 +669,6 @@ function ExploreDefaultHero() {
                     maxW="1400px"
                     mx="auto"
                 >
-                    {/* Left Column: Pure Title & Text Information */}
                     <VStack align="flex-start" spacing={5}>
                         <Heading
                             as="h2"
@@ -724,7 +704,6 @@ function ExploreDefaultHero() {
                         </Text>
                     </VStack>
 
-                    {/* Right Column: Overlapping Images (Fox Big Right, Bear Overlapping Left) */}
                     <Box
                         position="relative"
                         w="100%"
@@ -733,7 +712,6 @@ function ExploreDefaultHero() {
                         alignItems="center"
                         justifyContent="flex-end"
                     >
-                        {/* Big Fox Image (Phóng to, tăng chiều cao, bo góc, bgImage triệt tiêu giật/nháy) */}
                         <Box
                             className="showcase-fox-img"
                             position="relative"
@@ -751,7 +729,6 @@ function ExploreDefaultHero() {
                             willChange="transform, opacity"
                         />
 
-                        {/* Bear Image (Hình vuông 1:1, bo góc, đè lên trên ảnh cáo, bgImage mượt mà) */}
                         <Box
                             className="showcase-bear-img"
                             position="absolute"
@@ -774,7 +751,6 @@ function ExploreDefaultHero() {
                 </Grid>
             </Box>
 
-            {/* Section 3: Mars Desert Full-Width Landscape (Fixed Background / Parallax) */}
             <Box
                 w="100%"
                 minH={{ base: "360px", sm: "450px", md: "550px", lg: "650px", xl: "750px" }}
@@ -789,7 +765,6 @@ function ExploreDefaultHero() {
                 bgAttachment="fixed"
             />
 
-            {/* Section 4: Forest Ecosystem Showcase (White Banner with rung2.jpg & rung1.jpg) */}
             <Box
                 ref={forestRef}
                 w="100%"
@@ -805,7 +780,6 @@ function ExploreDefaultHero() {
                     maxW="1400px"
                     mx="auto"
                 >
-                    {/* Left Column: Single Forest Image with 10s Crossfade */}
                     <Box
                         position="relative"
                         w="100%"
@@ -814,7 +788,6 @@ function ExploreDefaultHero() {
                         alignItems="center"
                         justifyContent="flex-start"
                     >
-                        {/* Single Big Forest Image with 10s Crossfade */}
                         <Box
                             className="forest-main-img"
                             position="relative"
@@ -844,7 +817,6 @@ function ExploreDefaultHero() {
                         </Box>
                     </Box>
 
-                    {/* Right Column: Forest Typography & Educational Context */}
                     <VStack align="flex-start" spacing={5}>
                         <Heading
                             as="h2"
@@ -985,7 +957,6 @@ function Explore() {
 
     const handleSelectItem = (item, level) => {
         if (selectedItem && item && (selectedItem._id === item._id || selectedItem.id === item.id)) {
-            // Nhấn lại vào item đang chọn: Đóng detail và hiển thị trang default
             setSelectedItem(null);
             setSelectedLevel(null);
             setIsRightOpen(false);
@@ -1008,8 +979,8 @@ function Explore() {
     const getImageUrl = (url) => {
         if (!url) return null;
         if (url.startsWith('http://') || url.startsWith('https://')) return url;
-        if (url.startsWith('/')) return `http://localhost:3000${url}`;
-        return `http://localhost:3000/${url}`;
+        if (url.startsWith('/')) return `https://the-earth-server.onrender.com${url}`;
+        return `https://the-earth-server.onrender.com/${url}`;
     };
 
     const getContrastTextColor = (hexColor) => {
