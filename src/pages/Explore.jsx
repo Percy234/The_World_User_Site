@@ -31,6 +31,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ExploreSidebar from '../component/ExploreSidebar';
+import CanvasBlockViewer from '../component/CanvasBlockViewer';
 import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES, TAXONOMY_LEVELS, fetchTaxonomyList } from '../services/api';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -1607,6 +1608,15 @@ function Explore() {
                                                             </Grid>
                                                         </Box>
                                                     </Box>
+                                                );
+                                            }
+                                            case "canvas": {
+                                                return (
+                                                    <CanvasBlockViewer
+                                                        key={block.id || block._id || index}
+                                                        block={block}
+                                                        getImageUrl={getImageUrl}
+                                                    />
                                                 );
                                             }
                                             default:

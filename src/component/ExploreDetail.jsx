@@ -18,6 +18,7 @@ import {
 } from '@chakra-ui/react';
 
 import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES, getImageUrl } from '../services/api';
+import CanvasBlockViewer from './CanvasBlockViewer';
 
 function ExploreDetail({ selectedItem, taxonomyLevel }) {
     const { colorMode } = useColorMode();
@@ -196,27 +197,33 @@ function ExploreDetail({ selectedItem, taxonomyLevel }) {
                             Nội Dung Chi Tiết
                         </Heading>
                         {selectedItem.description.map((block, idx) => (
-                            <Box key={idx} p={4} borderRadius="xl" bg={block.bg_color || (isDark ? "gray.700" : "gray.50")}>
-                                {block.heading && (
-                                    <Heading size="sm" color={isDark ? "white" : "gray.800"} mb={2}>
-                                        {block.heading}
-                                    </Heading>
-                                )}
-                                {block.img_url && (
-                                    <Image
-                                        src={getImageUrl(block.img_url)}
-                                        alt={block.heading || "Hình ảnh sinh học"}
-                                        borderRadius="lg"
-                                        maxH="300px"
-                                        w="100%"
-                                        objectFit="cover"
-                                        mb={3}
-                                    />
-                                )}
-                                <Text fontSize="sm" color={isDark ? "gray.200" : "gray.700"} lineHeight="1.7">
-                                    {block.content}
-                                </Text>
-                            </Box>
+                            block.block_type === "canvas" ? (
+                                <Box key={block.id || idx} borderRadius="xl" overflow="hidden">
+                                    <CanvasBlockViewer block={block} getImageUrl={getImageUrl} />
+                                </Box>
+                            ) : (
+                                <Box key={idx} p={4} borderRadius="xl" bg={block.bg_color || (isDark ? "gray.700" : "gray.50")}>
+                                    {block.heading && (
+                                        <Heading size="sm" color={isDark ? "white" : "gray.800"} mb={2}>
+                                            {block.heading}
+                                        </Heading>
+                                    )}
+                                    {block.img_url && (
+                                        <Image
+                                            src={getImageUrl(block.img_url)}
+                                            alt={block.heading || "Hình ảnh sinh học"}
+                                            borderRadius="lg"
+                                            maxH="300px"
+                                            w="100%"
+                                            objectFit="cover"
+                                            mb={3}
+                                        />
+                                    )}
+                                    <Text fontSize="sm" color={isDark ? "gray.200" : "gray.700"} lineHeight="1.7">
+                                        {block.content}
+                                    </Text>
+                                </Box>
+                            )
                         ))}
                     </VStack>
                 ) : (
