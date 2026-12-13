@@ -32,6 +32,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ExploreSidebar from '../component/ExploreSidebar';
 import CanvasBlockViewer from '../component/CanvasBlockViewer';
+import SpeciesProfileSection from '../component/SpeciesProfileSection';
 import { CELL_TYPES, NUTRITION_MODES, REPRODUCTION_TYPES, TAXONOMY_LEVELS, fetchTaxonomyList } from '../services/api';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -1365,6 +1366,10 @@ function Explore() {
                                         </GridItem>
                                     </Grid>
                                 </Box>
+                            )}
+
+                            {selectedItem && selectedLevel?.key === 'species' && (
+                                <SpeciesProfileSection item={selectedItem} />
                             )}
 
                             {/* Description Content Blocks (matching Review.jsx layout - Full Screen Frames) */}
